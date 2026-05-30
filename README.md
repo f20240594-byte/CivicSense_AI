@@ -1,5 +1,8 @@
 # CivicSense AI 🏙️
 
+Our live site link is below:
+http://civicsense-ai-web.vercel.app/
+
 **Your city. Your voice. Powered by AI.**
 
 CivicSense AI is a community-driven civic technology platform for Hyderabad and Telangana that unifies complaint reporting, government scheme discovery, local issue tracking, and ward-level civic information — all in one AI-powered web application.
