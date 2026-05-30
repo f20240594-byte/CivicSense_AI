@@ -144,3 +144,5 @@ if prompt := st.chat_input("Ask a question about the document..."):
         except Exception as e:
             # Catch errors (like rate limits) so the app doesn't crash completely
             st.error(f"An error occurred while generating the response: {e}")
+            # hi
+            
