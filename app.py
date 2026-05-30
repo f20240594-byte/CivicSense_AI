@@ -4,55 +4,92 @@ from groq import Groq
 # Import your custom search engine!
 from utils.retriever import retrieve_context
 
-# 1. Setup the Page and Client
-st.set_page_config(page_title="My RAG Chatbot", page_icon="📚")
-st.title("Document RAG Chatbot 📚")
+# ==========================================
+# 1. EASY CUSTOMIZATION CONFIGURATION
+# Edit these values to completely change the app's look and behavior
+# ==========================================
+APP_CONFIG = {
+    "page_title": "My RAG Chatbot",
+    "page_icon": "📚",
+    "main_title": "Document Intelligence 📚",
+    "welcome_message": "Hello! I'm ready to answer questions based on your documents. What would you like to know?",
+    "bot_avatar": "🤖",
+    "user_avatar": "👤",
+    "available_models": ["llama-3.3-70b-versatile", "mixtral-8x7b-32768", "gemma2-9b-it"],
+    "chroma_dir": "data/chroma_db",
+    "default_chunks": 3
+}
 
-# --- API KEY SAFETY CHECK ---
+# ==========================================
+# 2. SETUP & INITIALIZATION
+# ==========================================
+st.set_page_config(
+    page_title=APP_CONFIG["page_title"], 
+    page_icon=APP_CONFIG["page_icon"], 
+    layout="centered"
+)
+st.title(APP_CONFIG["main_title"])
+
+# API Key Safety Check (Removed the persistent success message for a cleaner UI)
 if "GROQ_API_KEY" not in st.secrets:
-    st.error("🚨 API Key missing! Please add it to your secrets.")
-    st.stop() # This stops the app from running further and crashing
-else:
-    # Optional: A temporary success message you can delete later
-    st.success("✅ API Key loaded successfully!")
-# ----------------------------
+    st.error("🚨 API Key missing! Please add it to your `.streamlit/secrets.toml` file.")
+    st.stop()
 
-# Use Streamlit Secrets for security (Requirement #4)
 client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 
-# 2. Sidebar with Reset Button (Requirement #3)
+# Initialize chat history with a default welcome message
+if "messages" not in st.session_state:
+    st.session_state.messages = [{"role": "assistant", "content": APP_CONFIG["welcome_message"]}]
+
+# ==========================================
+# 3. ENHANCED SIDEBAR (Settings & Controls)
+# ==========================================
 with st.sidebar:
-    st.header("Controls")
-    if st.button("Clear Conversation"):
-        st.session_state.messages = []
+    st.header("⚙️ Settings")
+    
+    # Let the user choose the model dynamically
+    selected_model = st.selectbox("Choose AI Model", APP_CONFIG["available_models"])
+    
+    # Let the user control how much context is retrieved
+    num_chunks = st.slider(
+        "Context Chunks to Retrieve", 
+        min_value=1, 
+        max_value=10, 
+        value=APP_CONFIG["default_chunks"],
+        help="Higher values give the AI more context but might dilute the answer."
+    )
+    
+    st.divider()
+    
+    st.header("🛠️ Controls")
+    # Using `use_container_width` makes the button look much better in the sidebar
+    if st.button("🗑️ Clear Conversation", use_container_width=True):
+        st.session_state.messages = [{"role": "assistant", "content": APP_CONFIG["welcome_message"]}]
         st.rerun()
 
-# 3. Initialize chat history
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-# 4. Display past chat messages
+# ==========================================
+# 4. MAIN CHAT UI
+# ==========================================
+# Display past chat messages with custom avatars
 for message in st.session_state.messages:
-    if message["role"] != "system": # We hide the system prompts from the UI
-        with st.chat_message(message["role"]):
+    if message["role"] != "system":
+        avatar = APP_CONFIG["user_avatar"] if message["role"] == "user" else APP_CONFIG["bot_avatar"]
+        with st.chat_message(message["role"], avatar=avatar):
             st.markdown(message["content"])
 
-# 5. React to user input
+# ==========================================
+# 5. CHAT INPUT & RAG PROCESSING
+# ==========================================
 if prompt := st.chat_input("Ask a question about the document..."):
     
     # Show user message in UI and save to history
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=APP_CONFIG["user_avatar"]):
         st.markdown(prompt)
     st.session_state.messages.append({"role": "user", "content": prompt})
 
-    # --- THE RAG MAGIC HAPPENS HERE ---
-    
     # A. Search the database for relevant chunks
-    with st.spinner("Searching document..."):
-        # Explicitly set the path from the root folder!
-        retrieved_docs = retrieve_context(prompt, k=3, persist_directory="data/chroma_db")
-        
-        # Combine the chunks into a single text block
+    with st.spinner("🔍 Searching document base..."):
+        retrieved_docs = retrieve_context(prompt, k=num_chunks, persist_directory=APP_CONFIG["chroma_dir"])
         context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
     
     # B. Build the secret System Prompt
@@ -64,37 +101,46 @@ if prompt := st.chat_input("Ask a question about the document..."):
     {context_text}
     """
     
-    # C. Prepare the message list for Groq (System Instructions + Chat History)
+    # C. Prepare the message list for Groq
     api_messages = [{"role": "system", "content": system_instruction}]
     for m in st.session_state.messages:
-        api_messages.append({"role": m["role"], "content": m["content"]})
+        # We skip system messages to avoid feeding the model instructions twice
+        if m["role"] != "system":
+            api_messages.append({"role": m["role"], "content": m["content"]})
 
     # 6. Generate and display the bot's response
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=APP_CONFIG["bot_avatar"]):
         
-        # Show which chunks were used (Requirement #3)
-        with st.expander("🔍 View Retrieved Context"):
-            for i, doc in enumerate(retrieved_docs, 1):
-                st.markdown(f"**Chunk {i}:**\n {doc.page_content}")
-                st.divider()
+        # Show which chunks were used (conditionally, so it doesn't error if empty)
+        if retrieved_docs:
+            with st.expander("📑 View Retrieved Context"):
+                for i, doc in enumerate(retrieved_docs, 1):
+                    st.markdown(f"**Chunk {i}:**\n {doc.page_content}")
+                    if i < len(retrieved_docs):
+                        st.divider()
 
         # Stream the response from Groq
-        stream = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=api_messages,
-            stream=True,
-        )
-        
-        # Safely extract the stream chunks
-        placeholder = st.empty()
-        full_response = ""
-        
-        for chunk in stream:
-            if chunk.choices and chunk.choices[0].delta.content is not None:
-                full_response += chunk.choices[0].delta.content
-                placeholder.markdown(full_response + "▌")
-        
-        placeholder.markdown(full_response)
-    
-    # Save the assistant's response to history
-    st.session_state.messages.append({"role": "assistant", "content": full_response})
+        try:
+            stream = client.chat.completions.create(
+                model=selected_model,
+                messages=api_messages,
+                stream=True,
+            )
+            
+            # Safely extract the stream chunks with a blinking cursor effect
+            placeholder = st.empty()
+            full_response = ""
+            
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta.content is not None:
+                    full_response += chunk.choices[0].delta.content
+                    placeholder.markdown(full_response + "▌")
+            
+            placeholder.markdown(full_response)
+            
+            # Save the assistant's response to history
+            st.session_state.messages.append({"role": "assistant", "content": full_response})
+            
+        except Exception as e:
+            # Catch errors (like rate limits) so the app doesn't crash completely
+            st.error(f"An error occurred while generating the response: {e}")
