@@ -1,29 +1,167 @@
-# Document RAG Chatbot 📚
+# CivicSense AI 🏙️
 
-This is a local Retrieval-Augmented Generation (RAG) application built with Streamlit, LangChain, and the Groq API. It allows users to chat intelligently with their PDF documents.
+**Your city. Your voice. Powered by AI.**
+
+CivicSense AI is a community-driven civic technology platform for Hyderabad and Telangana that unifies complaint reporting, government scheme discovery, local issue tracking, and ward-level civic information — all in one AI-powered web application.
 
 ---
 
-## What document did you use and why?
-I used a biology textbook focusing on topics like muscle reflex arcs, spindles, and Golgi tendon organs. I chose an academic textbook because it is dense with factual information, making it the perfect stress test to see if the RAG pipeline can accurately retrieve and summarize specific scientific concepts without hallucinating.
+## 🌟 The Vision
 
-## How does your chunking work?
-I used LangChain's `RecursiveCharacterTextSplitter` to process the document. 
-* **Chunk Size:** 1000 characters
-* **Overlap:** 200 characters
-* **Separators:** `["\n\n", "\n", ".", " ", ""]`
+Citizens of Hyderabad navigate multiple disconnected systems — GHMC for complaints, Mee Seva for schemes, ward offices for local information. CivicSense AI collapses all of this into a single, intelligent, multilingual platform that works for farmers in Medchal and residents in Banjara Hills alike.
 
-This strategy ensures that the text is primarily split by paragraphs (`\n\n`) or full sentences (`.`). The 200-character overlap is crucial—it prevents sentences from being cut in half across two chunks, ensuring the LLM always gets full semantic context.
+---
 
-## Which embedding model did you use?
-I used **`all-MiniLM-L6-v2`** via `langchain-huggingface`. 
-I chose this model because it is a highly efficient, open-source embedding model that runs perfectly on local hardware. The resulting vector embeddings are stored locally using a **ChromaDB** vector store. The LLM used for generation is **Llama-3.3-70b-versatile** via the Groq API.
+## 🚀 Core Features
 
-## How to run locally
+### 1. 🔐 User Account System
+- Secure sign-up and login with Aadhaar-linked profile
+- Personal profile stores occupation, land ownership, income bracket, and family data
+- Ward and municipality auto-detected based on registered address
+- Profile data drives AI-matched scheme recommendations
 
-**1. Clone the repository and set up the environment**
+### 2. 📍 Automatic Location Detection
+- Browser-based GPS detection on login/first use
+- Reverse-geocodes coordinates to ward, zone, and GHMC division
+- Updates ward dashboard automatically based on detected location
+- Manual override available for users with multiple properties
+
+### 3. 🚧 Complaint Reporting
+- File complaints to GHMC across categories: roads, drainage, garbage, streetlights, water supply, parks, encroachment
+- Photo/video upload with auto-attached GPS coordinates
+- Priority levels: Normal, Urgent, Emergency
+- SMS and WhatsApp status updates
+- Complaint history with resolution tracking
+
+### 4. 🎁 Scheme Assistant (AI-Powered)
+- AI analyses user profile and surfaces matched Central + Telangana government schemes
+- Conversational interface for eligibility questions in English, Telugu, and Hindi
+- Direct document checklists and MRO/AEO contact routing
+- Covered schemes include: Rythu Bharosa, PM-KISAN, Aarogyasri, KCC, Kalyana Lakshmi, and 50+ more
+
+### 5. 🗺️ Local Issue Reporting
+- Community-sourced issue map pinned to ward boundaries
+- Upvote mechanism: issues crossing 50 upvotes auto-escalate to formal GHMC complaint
+- Trust tiers: Reported → Active → Escalated → Resolved
+- Filter by category, distance, and urgency
+
+### 6. 🏛️ Ward / Municipality Information
+- Elected representative contacts (councillor, MLA, MRO)
+- Ward budget allocation and utilisation tracking
+- Pending development works with contractor and timeline details
+- Office hours, helpline numbers, and Mee Seva centre locations
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js · Tailwind CSS · Mapbox GL JS |
+| Backend | Node.js · Express.js |
+| Database | PostgreSQL · PostGIS (geospatial queries) |
+| Auth | JWT · Aadhaar OTP (optional) |
+| AI/LLM | Claude API (scheme assistant, complaint triage) · Gemini Vision (photo processing) |
+| Location | Browser Geolocation API · Google Maps Reverse Geocoding |
+| Notifications | Twilio SMS · WhatsApp Business API |
+
+---
+
+## 🏗️ Getting Started
+
+### Prerequisites
+
+- Node.js v18+
+- PostgreSQL 15+ with PostGIS extension
+- npm or yarn
+
+### Installation
+
 ```bash
-git clone <your-fork-url>
-cd your-name-rag-app
-python3 -m venv .venv
-source .venv/bin/activate
+# Clone the repository
+git clone https://github.com/your-org/civicsense-ai.git
+cd civicsense-ai
+
+# Install dependencies
+npm install
+
+# Configure environment variables
+cp .env.example .env
+# Edit .env with your API keys and DB credentials
+
+# Set up the database
+npm run db:migrate
+npm run db:seed
+
+# Start development server
+npm run dev
+```
+
+### Environment Variables
+
+```
+DATABASE_URL=postgresql://user:pass@localhost:5432/civicsense
+CLAUDE_API_KEY=your_claude_api_key
+GEMINI_API_KEY=your_gemini_api_key
+GOOGLE_MAPS_KEY=your_maps_api_key
+MAPBOX_TOKEN=your_mapbox_token
+TWILIO_SID=your_twilio_sid
+TWILIO_TOKEN=your_twilio_auth_token
+JWT_SECRET=your_jwt_secret
+```
+
+---
+
+## 📁 Project Structure
+
+```
+civicsense-ai/
+├── client/                  # React frontend
+│   ├── src/
+│   │   ├── screens/         # Home, Complaint, Scheme, Local, Ward
+│   │   ├── components/      # Reusable UI components
+│   │   ├── hooks/           # useLocation, useAuth, useSchemes
+│   │   └── services/        # API clients
+├── server/                  # Node.js backend
+│   ├── routes/              # REST API endpoints
+│   ├── controllers/
+│   ├── models/              # DB schemas
+│   └── services/
+│       ├── ai/              # Claude + Gemini integrations
+│       ├── geo/             # PostGIS queries
+│       └── notify/          # SMS / WhatsApp
+├── agents/                  # AI agent definitions (see AGENTS.md)
+└── docs/
+```
+
+---
+
+## 🌐 Languages Supported
+
+- English
+- తెలుగు (Telugu)
+- हिंदी (Hindi)
+
+---
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for team roles, workflow, and coding standards.
+
+## 🤖 AI Agents
+
+See [AGENTS.md](./AGENTS.md) for a description of all AI agents powering CivicSense AI.
+
+## 📖 User Manual
+
+See [USER_MANUAL.md](./USER_MANUAL.md) for step-by-step usage instructions.
+
+---
+
+## 📄 License
+
+MIT License. See LICENSE for details.
+
+---
+
+*Built at CivicTech Hyderabad Hackathon 2024 · Team CivicSense*
