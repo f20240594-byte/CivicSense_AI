@@ -1018,32 +1018,32 @@ textarea { min-height: 90px; }
         <div class="pb-name">Ravi Kumar</div>
         <div class="pb-detail">Farmer · Age 38 · Medchal district</div>
         <div class="pb-detail">Annual income: ₹1.2L · Land: 2 acres</div>
-        <div class="pb-badge"><i class="fas fa-circle"></i> 8 schemes matched to your profile</div>
+        <div class="pb-badge"><i class="fas fa-circle"></i> 12 schemes matched to your profile</div>
       </div>
 
       <div class="filter-section">
-        <div class="filter-label">Filter by</div>
-        <div class="filter-option active" onclick="selFilter(this)">
+        <div class="filter-label">Filter by category</div>
+        <div class="filter-option active" data-filter-cat="all" onclick="filterSchemes(this,'cat')">
           <i class="fas fa-th"></i> All schemes
-          <div class="filter-dot" style="background:var(--green-accent)"></div>
+          <span style="margin-left:auto;font-size:10px;background:var(--green-light);color:var(--green);padding:1px 6px;border-radius:10px;font-weight:700">12</span>
         </div>
-        <div class="filter-option" onclick="selFilter(this)">
+        <div class="filter-option" data-filter-cat="agriculture" onclick="filterSchemes(this,'cat')">
           <i class="fas fa-seedling"></i> Agriculture
           <div class="filter-dot" style="background:#4CAF78"></div>
         </div>
-        <div class="filter-option" onclick="selFilter(this)">
+        <div class="filter-option" data-filter-cat="health" onclick="filterSchemes(this,'cat')">
           <i class="fas fa-heartbeat"></i> Health
           <div class="filter-dot" style="background:#e57373"></div>
         </div>
-        <div class="filter-option" onclick="selFilter(this)">
+        <div class="filter-option" data-filter-cat="education" onclick="filterSchemes(this,'cat')">
           <i class="fas fa-graduation-cap"></i> Education
           <div class="filter-dot" style="background:#64b5f6"></div>
         </div>
-        <div class="filter-option" onclick="selFilter(this)">
+        <div class="filter-option" data-filter-cat="housing" onclick="filterSchemes(this,'cat')">
           <i class="fas fa-home"></i> Housing
           <div class="filter-dot" style="background:#ffb74d"></div>
         </div>
-        <div class="filter-option" onclick="selFilter(this)">
+        <div class="filter-option" data-filter-cat="finance" onclick="filterSchemes(this,'cat')">
           <i class="fas fa-rupee-sign"></i> Finance
           <div class="filter-dot" style="background:#aed581"></div>
         </div>
@@ -1051,9 +1051,9 @@ textarea { min-height: 90px; }
 
       <div class="filter-section">
         <div class="filter-label">Government level</div>
-        <div class="filter-option active" onclick="selFilter(this)"><i class="fas fa-layer-group"></i> All</div>
-        <div class="filter-option" onclick="selFilter(this)"><i class="fas fa-map"></i> Telangana state</div>
-        <div class="filter-option" onclick="selFilter(this)"><i class="fas fa-flag"></i> Central govt.</div>
+        <div class="filter-option active" data-filter-level="all" onclick="filterSchemes(this,'level')"><i class="fas fa-layer-group"></i> All levels</div>
+        <div class="filter-option" data-filter-level="state" onclick="filterSchemes(this,'level')"><i class="fas fa-map"></i> Telangana state</div>
+        <div class="filter-option" data-filter-level="central" onclick="filterSchemes(this,'level')"><i class="fas fa-flag"></i> Central govt.</div>
       </div>
 
       <div style="padding:14px;background:var(--surface);border-radius:var(--radius);margin-top:4px">
@@ -1069,11 +1069,13 @@ textarea { min-height: 90px; }
       </div>
       <div class="scheme-search-bar">
         <i class="fas fa-search"></i>
-        <input type="text" placeholder="Search schemes by name or keyword…">
+        <input type="text" id="scheme-search-input" placeholder="Search schemes by name or keyword…" oninput="applySchemeFilters()">
+        <button onclick="resetSchemeFilters()" id="scheme-clear-btn" style="display:none;background:none;border:none;color:var(--ink-muted);cursor:pointer;font-size:13px;padding:2px 4px" title="Clear search"><i class="fas fa-times"></i></button>
       </div>
+      <div id="scheme-result-count" style="font-size:12px;color:var(--ink-muted);margin-bottom:14px;margin-top:-10px"></div>
 
-      <div class="scheme-results">
-        <div class="scheme-card featured">
+      <div class="scheme-results" id="scheme-results-list">
+        <div class="scheme-card featured" data-category="agriculture" data-level="state">
           <div class="sc-header">
             <div class="sc-icon sc-green"><i class="fas fa-seedling"></i></div>
             <div class="sc-meta">
@@ -1100,7 +1102,7 @@ textarea { min-height: 90px; }
           </div>
         </div>
 
-        <div class="scheme-card">
+        <div class="scheme-card" data-category="agriculture" data-level="central">
           <div class="sc-header">
             <div class="sc-icon sc-blue"><i class="fas fa-flag"></i></div>
             <div class="sc-meta">
@@ -1126,7 +1128,7 @@ textarea { min-height: 90px; }
           </div>
         </div>
 
-        <div class="scheme-card">
+        <div class="scheme-card" data-category="health" data-level="state">
           <div class="sc-header">
             <div class="sc-icon sc-saffron"><i class="fas fa-heartbeat"></i></div>
             <div class="sc-meta">
@@ -1152,7 +1154,7 @@ textarea { min-height: 90px; }
           </div>
         </div>
 
-        <div class="scheme-card">
+        <div class="scheme-card" data-category="agriculture" data-level="central">
           <div class="sc-header">
             <div class="sc-icon sc-gold"><i class="fas fa-tractor"></i></div>
             <div class="sc-meta">
@@ -1176,6 +1178,222 @@ textarea { min-height: 90px; }
             <button class="sc-btn sc-btn-primary" style="background:var(--gold);border-color:var(--gold)" onclick="openAI('How to get a Kisan Credit Card in Telangana?')"><i class="fas fa-info-circle"></i> Learn more</button>
             <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest bank</button>
           </div>
+        </div>
+
+        <!-- ── NEW SCHEMES ── -->
+
+        <div class="scheme-card" data-category="housing" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-saffron"><i class="fas fa-home"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">2BHK Housing Scheme (GHMC)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-med">Apply open</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">81%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Telangana government's flagship scheme providing free 2BHK homes to homeless BPL families in Hyderabad. Flats built in 22 locations across GHMC limits, including Banjara Hills and surrounding areas.</p>
+          <div class="sc-benefit" style="background:var(--saffron-light)">
+            <i class="fas fa-key" style="color:var(--saffron)"></i>
+            <strong style="color:var(--saffron)">Free 2BHK flat worth ₹5–7L — no EMI, no deposit</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for 2BHK housing scheme in Hyderabad?')"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearby colonies</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="education" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-blue"><i class="fas fa-graduation-cap"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Kalyana Lakshmi / Shaadi Mubarak</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">78%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Financial assistance of ₹1,00,116 for marriage of girls from SC/ST/BC/Minority families. Kalyana Lakshmi covers SC/ST/BC; Shaadi Mubarak is for Muslim minority families. Girl must be 18+ at time of marriage.</p>
+          <div class="sc-benefit" style="background:var(--blue-light)">
+            <i class="fas fa-rupee-sign" style="color:var(--blue)"></i>
+            <strong style="color:var(--blue)">₹1,00,116 one-time grant — directly to bride's account</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Eligibility for Kalyana Lakshmi scheme in Telangana?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-external-link-alt"></i> Apply online</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="finance" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-green"><i class="fas fa-store"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Telangana SC/ST/BC Finance Corp. Loans</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">85%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Subsidised loans from ₹1L–₹10L at 3–4% interest for starting or expanding businesses, available to SC/ST/BC/Minorities in Hyderabad through TSCAB and district cooperative banks.</p>
+          <div class="sc-benefit">
+            <i class="fas fa-percentage"></i>
+            <strong>Loans from ₹1L at 3% interest · Subsidy up to 35% of principal</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for BC Finance Corporation loan in Hyderabad?')"><i class="fas fa-info-circle"></i> Learn more</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest branch</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="health" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-blue"><i class="fas fa-shield-alt"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Ayushman Bharat — PM-JAY</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-med">Check eligibility</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">69%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">World's largest publicly-funded health insurance — ₹5 lakh per family per year for secondary and tertiary hospitalisation at 25,000+ empanelled hospitals including Apollo, Yashoda and KIMS in Hyderabad.</p>
+          <div class="sc-benefit" style="background:var(--blue-light)">
+            <i class="fas fa-hospital" style="color:var(--blue)"></i>
+            <strong style="color:var(--blue)">₹5L/year cover — cashless at 150+ Hyderabad hospitals</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Am I eligible for Ayushman Bharat in Hyderabad?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-id-card"></i> Get card</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="education" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-gold"><i class="fas fa-book-open"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">TS ePass — Scholarship for BC/SC/ST</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">90%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Tuition fee reimbursement and maintenance allowance for BC/SC/ST students studying in Telangana. Covers all recognised colleges — engineering, medical, arts, sciences, and professional courses.</p>
+          <div class="sc-benefit" style="background:var(--gold-light)">
+            <i class="fas fa-rupee-sign" style="color:var(--gold)"></i>
+            <strong style="color:var(--gold)">Full tuition reimbursement + ₹1,000–₹1,500/month maintenance</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--gold)" onclick="openAI('How to apply for TS ePass scholarship?')"><i class="fas fa-external-link-alt"></i> Apply on ePass</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-info-circle"></i> Eligibility</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="finance" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-saffron"><i class="fas fa-briefcase"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">PM Mudra Yojana (PMMY)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-med">Apply open</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">76%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Collateral-free loans up to ₹10 lakh for non-farm micro and small enterprises. Three categories: Shishu (up to ₹50K), Kishor (₹50K–₹5L), Tarun (₹5L–₹10L). Available at all GHMC-area public banks.</p>
+          <div class="sc-benefit" style="background:var(--saffron-light)">
+            <i class="fas fa-hand-holding-usd" style="color:var(--saffron)"></i>
+            <strong style="color:var(--saffron)">Up to ₹10L — no collateral · Low interest rates</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for Mudra loan in Hyderabad?')"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest bank</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="housing" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-green"><i class="fas fa-city"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">PM Awas Yojana — Urban (PMAY-U)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">83%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Housing for All under the urban mission — provides interest subsidy of up to ₹2.67 lakh on home loans for EWS/LIG/MIG categories. GHMC is the implementing agency in Hyderabad.</p>
+          <div class="sc-benefit">
+            <i class="fas fa-percentage"></i>
+            <strong>Up to ₹2.67L interest subsidy on home loan — GHMC verified</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for PMAY urban scheme in Hyderabad through GHMC?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> GHMC office</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="agriculture" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-blue"><i class="fas fa-cloud-rain"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Rythu Bima (Farmer Life Insurance)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">Enrolled</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">94%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Telangana government pays the full premium for life insurance of ₹5 lakh for all farmer families in the state. Covers death due to any cause — accident, illness, or natural causes — for landowner farmers aged 18–59.</p>
+          <div class="sc-benefit" style="background:var(--blue-light)">
+            <i class="fas fa-shield-alt" style="color:var(--blue)"></i>
+            <strong style="color:var(--blue)">₹5L life cover — 100% premium paid by govt · Zero cost to farmer</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('How to enroll for Rythu Bima life insurance scheme Telangana?')"><i class="fas fa-user-check"></i> Enroll now</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearest MRO</button>
+          </div>
+        </div>
+
+        <div id="scheme-empty" style="display:none;text-align:center;padding:48px 20px;color:var(--ink-muted)">
+          <i class="fas fa-filter" style="font-size:32px;margin-bottom:12px;display:block;opacity:0.4"></i>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px">No schemes found</div>
+          <div style="font-size:13px">Try a different filter or <span style="color:var(--green);cursor:pointer;font-weight:600" onclick="resetSchemeFilters()">reset filters</span></div>
         </div>
       </div>
     </div>
@@ -2354,6 +2572,71 @@ function selPill(el) {
 function selFilter(el) {
   el.closest('.filter-section').querySelectorAll('.filter-option').forEach(o => o.classList.remove('active'));
   el.classList.add('active');
+}
+
+// ── SCHEME FILTER STATE ──
+const schemeFilterState = { cat: 'all', level: 'all' };
+
+function filterSchemes(el, type) {
+  // Update active state within section
+  el.closest('.filter-section').querySelectorAll('.filter-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  // Update state
+  const val = el.getAttribute('data-filter-cat') || el.getAttribute('data-filter-level') || 'all';
+  schemeFilterState[type] = val;
+  applySchemeFilters();
+}
+
+function applySchemeFilters() {
+  const cards = document.querySelectorAll('#scheme-results-list .scheme-card');
+  const searchVal = (document.getElementById('scheme-search-input')?.value || '').toLowerCase().trim();
+  const clearBtn = document.getElementById('scheme-clear-btn');
+  if (clearBtn) clearBtn.style.display = searchVal ? 'block' : 'none';
+
+  let visibleCount = 0;
+  cards.forEach(card => {
+    const cat = card.getAttribute('data-category') || '';
+    const level = card.getAttribute('data-level') || '';
+    const text = card.textContent.toLowerCase();
+
+    const catMatch = schemeFilterState.cat === 'all' || cat === schemeFilterState.cat;
+    const levelMatch = schemeFilterState.level === 'all' || level === schemeFilterState.level;
+    const searchMatch = !searchVal || text.includes(searchVal);
+
+    if (catMatch && levelMatch && searchMatch) {
+      card.style.display = '';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  const empty = document.getElementById('scheme-empty');
+  const countEl = document.getElementById('scheme-result-count');
+  if (empty) empty.style.display = visibleCount === 0 ? 'block' : 'none';
+  if (countEl) {
+    const isFiltered = schemeFilterState.cat !== 'all' || schemeFilterState.level !== 'all' || searchVal;
+    countEl.textContent = isFiltered ? `Showing ${visibleCount} of ${cards.length} schemes` : '';
+  }
+  // Show toast with count when filter changes
+  if (schemeFilterState.cat !== 'all' || schemeFilterState.level !== 'all') {
+    showToast(`🔍 ${visibleCount} scheme${visibleCount !== 1 ? 's' : ''} match your filter`);
+  }
+}
+
+function resetSchemeFilters() {
+  schemeFilterState.cat = 'all';
+  schemeFilterState.level = 'all';
+  const searchInput = document.getElementById('scheme-search-input');
+  if (searchInput) searchInput.value = '';
+  // Reset all filter option active states
+  document.querySelectorAll('[data-filter-cat]').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-filter-cat') === 'all');
+  });
+  document.querySelectorAll('[data-filter-level]').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-filter-level') === 'all');
+  });
+  applySchemeFilters();
 }
 function selFTab(el) {
   el.closest('.filter-tabs').querySelectorAll('.f-tab').forEach(t => t.classList.remove('active'));
