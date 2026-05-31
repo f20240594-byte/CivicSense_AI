@@ -6,7 +6,30 @@ function sendAIMsgBtn() {
   if (!val) return;
   addAIMsg('user', val);
   input.value = '';
-  setTimeout(() => simulateAIReply(val), 800);
+  
+  // Show loading indicator
+  const loadingMsg = addAIMsg('bot', '⏳ Thinking...');
+  
+  // Call the API
+  sendMessageToAPI(
+    val,
+    (reply) => {
+      // Success: replace loading message with actual reply
+      if (loadingMsg) {
+        loadingMsg.textContent = reply;
+      } else {
+        addAIMsg('bot', reply);
+      }
+    },
+    (error) => {
+      // Error: show error message
+      if (loadingMsg) {
+        loadingMsg.textContent = `❌ Error: ${error}`;
+      } else {
+        addAIMsg('bot', `❌ Error: ${error}`);
+      }
+    }
+  );
 }
 
 function simulateAIReply(msg) {
