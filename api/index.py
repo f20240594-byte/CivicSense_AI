@@ -1,11 +1,17 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from groq import Groq
 import os
+import tomllib
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from groq import Groq
+from pydantic import BaseModel
 
 # Import your custom search engine
 from utils.retriever import retrieve_context
+
+CHROMA_DB_PATH = "data/chroma_db"
+GROQ_MODEL = "llama-3.3-70b-versatile"
 
 app = FastAPI()
 
@@ -17,8 +23,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize Groq (Make sure GROQ_API_KEY is in your environment variables)
-client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+def get_groq_api_key():
+    """Load Groq key from env first, then Streamlit secrets."""
+    api_key = os.environ.get("GROQ_API_KEY")
+    if api_key:
+        return api_key
+
+    secrets_path = Path(__file__).resolve().parents[1] / ".streamlit" / "secrets.toml"
+    if secrets_path.exists():
+        with secrets_path.open("rb") as secrets_file:
+            secrets = tomllib.load(secrets_file)
+        return secrets.get("GROQ_API_KEY")
+
+    return None
+
+
+def get_groq_client():
+    api_key = get_groq_api_key()
+    if not api_key:
+        raise HTTPException(
+            status_code=500,
+            detail="GROQ_API_KEY is missing. Add it to the environment or .streamlit/secrets.toml.",
+        )
+
+    return Groq(api_key=api_key)
 
 # Define what data the API expects to receive
 class ChatRequest(BaseModel):
@@ -27,7 +55,7 @@ class ChatRequest(BaseModel):
 @app.post("/chat")
 def chat_endpoint(req: ChatRequest):
     # 1. Search the database
-    retrieved_docs = retrieve_context(req.prompt, k=3, persist_directory="data/chroma_db")
+    retrieved_docs = retrieve_context(req.prompt, k=3, persist_directory=CHROMA_DB_PATH)
     context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
     
     # 2. Build instructions
@@ -38,8 +66,8 @@ def chat_endpoint(req: ChatRequest):
     """
     
     # 3. Call Groq
-    response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+    response = get_groq_client().chat.completions.create(
+        model=GROQ_MODEL,
         messages=[
             {"role": "system", "content": system_instruction},
             {"role": "user", "content": req.prompt}
@@ -50,4 +78,4 @@ def chat_endpoint(req: ChatRequest):
     # 4. Return the answer
     return {"reply": response.choices[0].message.content}
 
-# Run this via terminal: uvicorn api:app --reload
+# Run this via terminal: uvicorn api.index:app --reload

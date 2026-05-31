@@ -6,6 +6,7 @@
  */
 async function sendMessageToAPI(message, onSuccess, onError) {
   try {
+    console.log('AI request:', message);
     const response = await fetch(`${API_CONFIG.BASE_URL}/chat`, {
       method: 'POST',
       headers: {
@@ -17,15 +18,17 @@ async function sendMessageToAPI(message, onSuccess, onError) {
     });
 
     if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
+      const text = await response.text();
+      throw new Error(`API error: ${response.status} ${text}`);
     }
 
     const data = await response.json();
+    console.log('AI response:', data);
     if (onSuccess) {
       onSuccess(data.reply);
     }
   } catch (error) {
-    console.error('API Error:', error);
+    console.error('AI Error:', error);
     if (onError) {
       onError(error.message);
     } else {
