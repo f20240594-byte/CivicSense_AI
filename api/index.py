@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from ollama import chat
+from groq import Groq
+import os
 
 # Import your custom search engine
 from utils.retriever import retrieve_context
@@ -15,6 +16,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Initialize Groq (Make sure GROQ_API_KEY is in your environment variables)
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 # Define what data the API expects to receive
 class ChatRequest(BaseModel):
@@ -34,14 +38,16 @@ def chat_endpoint(req: ChatRequest):
     """
     
     # 3. Call Groq
-    response = chat(
-    model="mistral",
-    messages=[
-        {"role": "system", "content": system_instruction},
-        {"role": "user", "content": req.prompt}
-    ]
+    response = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        messages=[
+            {"role": "system", "content": system_instruction},
+            {"role": "user", "content": req.prompt}
+        ],
+        stream=False
     )
-
-    return {"reply": response["message"]["content"]}
+    
+    # 4. Return the answer
+    return {"reply": response.choices[0].message.content}
 
 # Run this via terminal: uvicorn api:app --reload
