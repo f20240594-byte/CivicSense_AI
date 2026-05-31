@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicSense AI — Hyderabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-brand" onclick="showScreen('home')">
+    <div class="brand-icon">CS</div>
+    <div class="brand-text">
+      <strong>CivicSense AI</strong>
+      <span>HYDERABAD · TELANGANA</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" id="tab-home" onclick="showScreen('home')">
+      <i class="fas fa-home"></i> <span>Home</span>
+    </button>
+    <button class="nav-tab" id="tab-complaint" onclick="showScreen('complaint')">
+      <i class="fas fa-exclamation-triangle"></i> <span>File Complaint</span>
+    </button>
+    <button class="nav-tab" id="tab-scheme" onclick="showScreen('scheme')">
+      <i class="fas fa-gift"></i> <span>Schemes</span>
+    </button>
+    <button class="nav-tab" id="tab-local" onclick="showScreen('local')">
+      <i class="fas fa-map-marker-alt"></i> <span>Local Issues</span>
+    </button>
+    <button class="nav-tab" id="tab-ward" onclick="showScreen('ward')">
+      <i class="fas fa-building"></i> <span>Ward Info</span>
+    </button>
+  </div>
+  <div class="topbar-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('te',this)">తె</button>
+      <button class="lang-btn" onclick="setLang('hi',this)">हि</button>
+    </div>
+    <div class="user-chip" onclick="toggleProfileDropdown()" style="cursor:pointer">
+      <div class="user-avatar">RK</div>
+      <span>Ravi Kumar</span>
+      <i class="fas fa-chevron-down" style="font-size:9px;color:rgba(255,255,255,0.6);margin-left:2px"></i>
+    </div>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ── HOME ── -->
+<div class="screen active" id="screen-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><i class="fas fa-circle"></i> Live · Serving Ward 42, Banjara Hills</div>
+      <h1>Your city.<br><em>Your voice.</em></h1>
+      <p>Report issues, discover schemes you're eligible for, and stay connected with your ward — all in one place.</p>
+      <div class="search-box">
+        <span class="search-icon"><i class="fas fa-search"></i></span>
+        <input type="text" placeholder="Ask anything — schemes, complaints, ward contacts…" id="hero-search" onkeypress="handleSearch(event)">
+        <button class="search-submit" onclick="openAI()"><i class="fas fa-robot"></i> Ask AI</button>
+      </div>
+      <div class="ward-row">
+        <span class="ward-pill"><i class="fas fa-map-pin"></i> Ward 42 · GHMC Zone 3</span>
+        <span class="ward-pill"><i class="fas fa-user"></i> Cllr: Mohd. Rashid Khan</span>
+        <span class="ward-pill"><i class="fas fa-bolt"></i> 3 active alerts</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">What do you need?</h2>
+    </div>
+    <div class="action-grid">
+      <div class="action-card complaint" onclick="showScreen('complaint')">
+        <div class="card-count">14 open</div>
+        <div class="action-icon ic-complaint"><i class="fas fa-road"></i></div>
+        <h3>File a Complaint</h3>
+        <p>Report potholes, drainage overflow, streetlights, garbage issues to GHMC</p>
+      </div>
+      <div class="action-card scheme" onclick="showScreen('scheme')">
+        <div class="card-count">8 matched</div>
+        <div class="action-icon ic-scheme"><i class="fas fa-hand-holding-usd"></i></div>
+        <h3>Government Schemes</h3>
+        <p>AI-matched benefits from Telangana & Central government for your profile</p>
+      </div>
+      <div class="action-card local" onclick="showScreen('local')">
+        <div class="card-count">23 nearby</div>
+        <div class="action-icon ic-local"><i class="fas fa-users"></i></div>
+        <h3>Local Issues</h3>
+        <p>Upvote community-reported issues in your area to escalate them faster</p>
+      </div>
+      <div class="action-card ward" onclick="showScreen('ward')">
+        <div class="card-count">8 pending</div>
+        <div class="action-icon ic-ward"><i class="fas fa-city"></i></div>
+        <h3>Ward Information</h3>
+        <p>Councillor contacts, ward budget, pending development works & office hours</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="two-col">
+      <div>
+        <div class="section-header">
+          <h2 class="section-title" style="font-size:22px">Latest alerts</h2>
+          <span class="section-link" onclick="showToast('📋 All alerts page coming soon')">View all</span>
+        </div>
+        <div class="alert-list">
+
+          <div class="alert-item" style="border-left:3px solid var(--green-accent);position:relative">
+            <div style="width:32px;height:32px;background:var(--green-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-seedling" style="color:var(--green-mid);font-size:13px"></i></div>
+            <div class="alert-body">
+              <strong>Rythu Bharosa disbursement begins Dec 1</strong>
+              <p>Eligible farmers in Telangana will receive ₹6,000/acre. Check your status under Schemes.</p>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <button onclick="showScreen('scheme')" style="font-size:11px;background:var(--green);color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:var(--sans);font-weight:500">Check eligibility →</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+              <span class="alert-time">2h ago</span>
+              <span style="font-size:9px;background:var(--green-light);color:var(--green-mid);padding:2px 6px;border-radius:10px;font-weight:600">SCHEME</span>
+            </div>
+          </div>
+
+          <div class="alert-item" style="border-left:3px solid var(--saffron);position:relative">
+            <div style="width:32px;height:32px;background:var(--saffron-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-road" style="color:var(--saffron);font-size:13px"></i></div>
+            <div class="alert-body">
+              <strong>Your complaint #4821 updated</strong>
+              <p>Pothole at Road No. 8 — repair crew assigned. Estimated completion: 3 days.</p>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <button onclick="showScreen('complaint')" style="font-size:11px;background:none;border:1px solid var(--border-mid);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:var(--sans);color:var(--ink-soft)">Track complaint</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+              <span class="alert-time">5h ago</span>
+              <span style="font-size:9px;background:var(--saffron-light);color:var(--saffron);padding:2px 6px;border-radius:10px;font-weight:600">COMPLAINT</span>
+            </div>
+          </div>
+
+          <div class="alert-item" style="border-left:3px solid var(--blue);position:relative">
+            <div style="width:32px;height:32px;background:var(--blue-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-tint" style="color:var(--blue);font-size:13px"></i></div>
+            <div class="alert-body">
+              <strong>Ward 42 drainage upgrade tender awarded</strong>
+              <p>Work begins December 15. Temporary traffic diversion near Park Lane expected.</p>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <button onclick="showScreen('ward')" style="font-size:11px;background:none;border:1px solid var(--border-mid);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:var(--sans);color:var(--ink-soft)">View ward works</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+              <span class="alert-time">1d ago</span>
+              <span style="font-size:9px;background:var(--blue-light);color:var(--blue);padding:2px 6px;border-radius:10px;font-weight:600">WARD</span>
+            </div>
+          </div>
+
+          <div class="alert-item" style="border-left:3px solid #e57373;position:relative">
+            <div style="width:32px;height:32px;background:#fdecea;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-exclamation-triangle" style="color:#c0392b;font-size:13px"></i></div>
+            <div class="alert-body">
+              <strong>🚨 Open manhole escalated — Lane 7</strong>
+              <p>87 community upvotes triggered auto-escalation to GHMC Emergency Cell. Response expected within 24 hours.</p>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <button onclick="showScreen('local')" style="font-size:11px;background:#c0392b;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:var(--sans);font-weight:500">View on map →</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+              <span class="alert-time">6h ago</span>
+              <span style="font-size:9px;background:#fdecea;color:#c0392b;padding:2px 6px;border-radius:10px;font-weight:600">URGENT</span>
+            </div>
+          </div>
+
+          <div class="alert-item" style="border-left:3px solid var(--green-accent)">
+            <div style="width:32px;height:32px;background:var(--green-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-heartbeat" style="color:var(--green-mid);font-size:13px"></i></div>
+            <div class="alert-body">
+              <strong>Aarogyasri — new hospitals empanelled</strong>
+              <p>3 new hospitals in Banjara Hills added. BPL families eligible for cashless treatment up to ₹5L.</p>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <button onclick="showScreen('scheme')" style="font-size:11px;background:none;border:1px solid var(--border-mid);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:var(--sans);color:var(--ink-soft)">Find hospitals</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+              <span class="alert-time">2d ago</span>
+              <span style="font-size:9px;background:var(--green-light);color:var(--green-mid);padding:2px 6px;border-radius:10px;font-weight:600">HEALTH</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header">
+          <h2 class="section-title" style="font-size:22px">Your ward</h2>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">
+            <h4>Ward 42 · Banjara Hills</h4>
+            <span style="font-size:11px;color:var(--green-mid);font-weight:600;cursor:pointer" onclick="showScreen('ward')">Full details →</span>
+          </div>
+          <div class="sidebar-card-body">
+            <div class="rep-mini">
+              <div class="rep-avatar-lg">M</div>
+              <div>
+                <div class="rep-name">Mohd. Rashid Khan</div>
+                <div class="rep-role">Ward Councillor · GHMC Zone 3</div>
+                <div class="contact-row">
+                  <button class="contact-btn"><i class="fas fa-phone"></i> Call</button>
+                  <button class="contact-btn"><i class="fas fa-envelope"></i> Email</button>
+                  <button class="contact-btn"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                </div>
+              </div>
+            </div>
+            <div class="stats-mini">
+              <div class="stat-mini"><div class="val">₹2.4Cr</div><div class="lbl">2024–25 budget</div></div>
+              <div class="stat-mini"><div class="val">14</div><div class="lbl">Open complaints</div></div>
+              <div class="stat-mini"><div class="val">73%</div><div class="lbl">Resolution rate</div></div>
+              <div class="stat-mini"><div class="val">8</div><div class="lbl">Pending works</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── COMPLAINT ── -->
+<div class="screen" id="screen-complaint">
+  <div class="screen-layout">
+    <div class="screen-main">
+      <h2 class="screen-title">File a complaint</h2>
+      <p class="screen-sub">Report civic issues directly to GHMC Ward 42. You'll receive SMS/WhatsApp updates on resolution.</p>
+
+      <div class="form-section">
+        <label class="form-label">Issue category</label>
+        <div class="pill-group">
+          <button class="pill active" onclick="selPill(this)">🚧 Roads & Potholes</button>
+          <button class="pill" onclick="selPill(this)">💧 Drainage</button>
+          <button class="pill" onclick="selPill(this)">🗑️ Garbage</button>
+          <button class="pill" onclick="selPill(this)">💡 Streetlights</button>
+          <button class="pill" onclick="selPill(this)">🚰 Water Supply</button>
+          <button class="pill" onclick="selPill(this)">🌳 Parks & Trees</button>
+          <button class="pill" onclick="selPill(this)">🏚️ Encroachment</button>
+          <button class="pill" onclick="selPill(this)">📋 Other</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">Describe the issue</label>
+        <textarea placeholder="e.g. Large pothole near Jubilee Hills check post on Road No. 8, causing accidents especially at night. Has been here for 2 weeks…"></textarea>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">Add photo or video</label>
+        <div class="upload-zone" onclick="this.style.borderColor='var(--green-mid)'">
+          <i class="fas fa-camera"></i>
+          <p>Drag and drop, or click to upload</p>
+          <span>JPG, PNG, MP4 · max 20MB</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">Location</label>
+        <div class="loc-detect">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <div class="loc-text">Jubilee Hills, Near Check Post 8</div>
+            <div class="loc-sub">Ward 42 · GHMC Zone 3 · 17.4239°N, 78.4088°E</div>
+          </div>
+          <button class="loc-refresh" title="Re-detect location"><i class="fas fa-sync-alt"></i></button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">Priority level</label>
+        <div class="pill-group">
+          <button class="pill active" onclick="selPill(this)">Normal</button>
+          <button class="pill saffron" onclick="selPill(this)">⚡ Urgent</button>
+          <button class="pill" style="border-color:var(--red)" onclick="selPill(this)">🚨 Emergency</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">Preferred contact for updates</label>
+        <div style="display:flex;gap:10px">
+          <input type="text" placeholder="Mobile number" style="flex:1">
+          <div class="pill-group" style="flex-shrink:0">
+            <button class="pill active" onclick="selPill(this)">SMS</button>
+            <button class="pill" onclick="selPill(this)"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="showToast('✓ Complaint #4824 filed! You will receive updates via SMS.')">
+        <i class="fas fa-paper-plane"></i> Submit complaint
+      </button>
+    </div>
+
+    <div class="screen-aside">
+      <h3 class="aside-title">Tips for faster resolution</h3>
+      <div class="tip-item">
+        <div class="tip-num">1</div>
+        <p><strong>Be specific with location</strong>Enable GPS or add a landmark — "near Jubilee Hills check post" resolves 40% faster than just a street name.</p>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">2</div>
+        <p><strong>Add a photo</strong>Complaints with photos are prioritised by GHMC. A clear daytime photo works best.</p>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">3</div>
+        <p><strong>Mark as urgent if needed</strong>Dangerous issues like open manholes or downed trees can be marked emergency — this escalates directly to the ward supervisor.</p>
+      </div>
+      <div class="tip-item">
+        <div class="tip-num">4</div>
+        <p><strong>Share with neighbours</strong>Multiple reports of the same issue signal higher priority to GHMC's system.</p>
+      </div>
+
+      <div class="recent-complaints" style="margin-top:28px">
+        <div class="aside-title" style="font-size:16px;margin-bottom:12px">Your recent complaints</div>
+        <div class="complaint-item">
+          <div class="ci-icon ci-road"><i class="fas fa-road"></i></div>
+          <div class="ci-main">
+            <strong>Pothole · Road No. 8</strong>
+            <span>Filed 3 days ago · #4821</span>
+          </div>
+          <span class="ci-status status-progress">In progress</span>
+        </div>
+        <div class="complaint-item">
+          <div class="ci-icon ci-drain"><i class="fas fa-tint"></i></div>
+          <div class="ci-main">
+            <strong>Drainage overflow · Lane 4</strong>
+            <span>Filed 8 days ago · #4798</span>
+          </div>
+          <span class="ci-status status-resolved">Resolved</span>
+        </div>
+        <div class="complaint-item">
+          <div class="ci-icon ci-garbage"><i class="fas fa-trash"></i></div>
+          <div class="ci-main">
+            <strong>Garbage not collected</strong>
+            <span>Filed 14 days ago · #4762</span>
+          </div>
+          <span class="ci-status status-resolved">Resolved</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCHEME ── -->
+<div class="screen" id="screen-scheme">
+  <div class="scheme-layout">
+    <div class="scheme-sidebar">
+      <div class="profile-banner">
+        <div class="pb-avatar">R</div>
+        <div class="pb-name">Ravi Kumar</div>
+        <div class="pb-detail">Farmer · Age 38 · Medchal district</div>
+        <div class="pb-detail">Annual income: ₹1.2L · Land: 2 acres</div>
+        <div class="pb-badge"><i class="fas fa-circle"></i> 12 schemes matched to your profile</div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Filter by category</div>
+        <div class="filter-option active" data-filter-cat="all" onclick="filterSchemes(this,'cat')">
+          <i class="fas fa-th"></i> All schemes
+          <span style="margin-left:auto;font-size:10px;background:var(--green-light);color:var(--green);padding:1px 6px;border-radius:10px;font-weight:700">12</span>
+        </div>
+        <div class="filter-option" data-filter-cat="agriculture" onclick="filterSchemes(this,'cat')">
+          <i class="fas fa-seedling"></i> Agriculture
+          <div class="filter-dot" style="background:#4CAF78"></div>
+        </div>
+        <div class="filter-option" data-filter-cat="health" onclick="filterSchemes(this,'cat')">
+          <i class="fas fa-heartbeat"></i> Health
+          <div class="filter-dot" style="background:#e57373"></div>
+        </div>
+        <div class="filter-option" data-filter-cat="education" onclick="filterSchemes(this,'cat')">
+          <i class="fas fa-graduation-cap"></i> Education
+          <div class="filter-dot" style="background:#64b5f6"></div>
+        </div>
+        <div class="filter-option" data-filter-cat="housing" onclick="filterSchemes(this,'cat')">
+          <i class="fas fa-home"></i> Housing
+          <div class="filter-dot" style="background:#ffb74d"></div>
+        </div>
+        <div class="filter-option" data-filter-cat="finance" onclick="filterSchemes(this,'cat')">
+          <i class="fas fa-rupee-sign"></i> Finance
+          <div class="filter-dot" style="background:#aed581"></div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-label">Government level</div>
+        <div class="filter-option active" data-filter-level="all" onclick="filterSchemes(this,'level')"><i class="fas fa-layer-group"></i> All levels</div>
+        <div class="filter-option" data-filter-level="state" onclick="filterSchemes(this,'level')"><i class="fas fa-map"></i> Telangana state</div>
+        <div class="filter-option" data-filter-level="central" onclick="filterSchemes(this,'level')"><i class="fas fa-flag"></i> Central govt.</div>
+      </div>
+
+      <div style="padding:14px;background:var(--surface);border-radius:var(--radius);margin-top:4px">
+        <div style="font-size:11px;color:var(--ink-muted);margin-bottom:6px;font-weight:600">Update your profile</div>
+        <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;margin-bottom:8px">Accurate profile = more schemes. Add your land records, family size, or income proof.</div>
+        <button style="width:100%;padding:8px;background:var(--green);color:#fff;border:none;border-radius:8px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer">Update profile</button>
+      </div>
+    </div>
+
+    <div class="scheme-main">
+      <div class="section-header" style="margin-bottom:16px">
+        <h2 class="screen-title">Matched schemes</h2>
+      </div>
+      <div class="scheme-search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="scheme-search-input" placeholder="Search schemes by name or keyword…" oninput="applySchemeFilters()">
+        <button onclick="resetSchemeFilters()" id="scheme-clear-btn" style="display:none;background:none;border:none;color:var(--ink-muted);cursor:pointer;font-size:13px;padding:2px 4px" title="Clear search"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="scheme-result-count" style="font-size:12px;color:var(--ink-muted);margin-bottom:14px;margin-top:-10px"></div>
+
+      <div class="scheme-results" id="scheme-results-list">
+        <div class="scheme-card featured" data-category="agriculture" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-green"><i class="fas fa-seedling"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Rythu Bharosa (formerly Rythu Bandhu)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">98%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Investment support of ₹6,000 per acre per season (₹12,000/year) for all landowner farmers in Telangana. Disbursed directly to bank accounts before Kharif and Rabi sowing seasons.</p>
+          <div class="sc-benefit">
+            <i class="fas fa-arrow-up"></i>
+            <strong>₹24,000 / year for your 2-acre holding · Next disbursement: Dec 1, 2024</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" onclick="openAI('What documents do I need for Rythu Bharosa scheme?')"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-external-link-alt"></i> Official portal</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearest MRO</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="agriculture" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-blue"><i class="fas fa-flag"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">PM-KISAN</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-high">Enrolled</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">95%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Central government income support of ₹6,000/year in 3 installments to small & marginal farmers. Paid directly to bank account via DBT.</p>
+          <div class="sc-benefit" style="background:var(--blue-light)">
+            <i class="fas fa-check-circle" style="color:var(--blue)"></i>
+            <strong style="color:var(--blue)">You are enrolled · Next installment: Dec 2024 (₹2,000)</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('How to check my PM-KISAN installment status?')"><i class="fas fa-search"></i> Check status</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-external-link-alt"></i> PM-KISAN portal</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="health" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-saffron"><i class="fas fa-heartbeat"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Aarogyasri Health Scheme</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-med">Check eligibility</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">72%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Free health coverage up to ₹5 lakh for BPL families at 600+ empanelled hospitals across Telangana. Covers 2,500+ medical procedures.</p>
+          <div class="sc-benefit" style="background:var(--saffron-light)">
+            <i class="fas fa-info-circle" style="color:var(--saffron)"></i>
+            <strong style="color:var(--saffron)">Need BPL certificate to confirm eligibility</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('Am I eligible for Aarogyasri? What documents are needed?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-hospital"></i> Find hospitals</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="agriculture" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-gold"><i class="fas fa-tractor"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">PM Kisan Samman Nidhi + KCC</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">88%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Kisan Credit Card linked to PM-KISAN provides short-term credit up to ₹3 lakh at 4% interest for agricultural needs.</p>
+          <div class="sc-benefit" style="background:var(--gold-light)">
+            <i class="fas fa-credit-card" style="color:var(--gold)"></i>
+            <strong style="color:var(--gold)">Credit up to ₹3L at 4% — no collateral needed</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--gold);border-color:var(--gold)" onclick="openAI('How to get a Kisan Credit Card in Telangana?')"><i class="fas fa-info-circle"></i> Learn more</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest bank</button>
+          </div>
+        </div>
+
+        <!-- ── NEW SCHEMES ── -->
+
+        <div class="scheme-card" data-category="housing" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-saffron"><i class="fas fa-home"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">2BHK Housing Scheme (GHMC)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-med">Apply open</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">81%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Telangana government's flagship scheme providing free 2BHK homes to homeless BPL families in Hyderabad. Flats built in 22 locations across GHMC limits, including Banjara Hills and surrounding areas.</p>
+          <div class="sc-benefit" style="background:var(--saffron-light)">
+            <i class="fas fa-key" style="color:var(--saffron)"></i>
+            <strong style="color:var(--saffron)">Free 2BHK flat worth ₹5–7L — no EMI, no deposit</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for 2BHK housing scheme in Hyderabad?')"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearby colonies</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="education" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-blue"><i class="fas fa-graduation-cap"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Kalyana Lakshmi / Shaadi Mubarak</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">78%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Financial assistance of ₹1,00,116 for marriage of girls from SC/ST/BC/Minority families. Kalyana Lakshmi covers SC/ST/BC; Shaadi Mubarak is for Muslim minority families. Girl must be 18+ at time of marriage.</p>
+          <div class="sc-benefit" style="background:var(--blue-light)">
+            <i class="fas fa-rupee-sign" style="color:var(--blue)"></i>
+            <strong style="color:var(--blue)">₹1,00,116 one-time grant — directly to bride's account</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Eligibility for Kalyana Lakshmi scheme in Telangana?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-external-link-alt"></i> Apply online</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="finance" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-green"><i class="fas fa-store"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Telangana SC/ST/BC Finance Corp. Loans</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">85%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Subsidised loans from ₹1L–₹10L at 3–4% interest for starting or expanding businesses, available to SC/ST/BC/Minorities in Hyderabad through TSCAB and district cooperative banks.</p>
+          <div class="sc-benefit">
+            <i class="fas fa-percentage"></i>
+            <strong>Loans from ₹1L at 3% interest · Subsidy up to 35% of principal</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for BC Finance Corporation loan in Hyderabad?')"><i class="fas fa-info-circle"></i> Learn more</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest branch</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="health" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-blue"><i class="fas fa-shield-alt"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Ayushman Bharat — PM-JAY</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-med">Check eligibility</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">69%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">World's largest publicly-funded health insurance — ₹5 lakh per family per year for secondary and tertiary hospitalisation at 25,000+ empanelled hospitals including Apollo, Yashoda and KIMS in Hyderabad.</p>
+          <div class="sc-benefit" style="background:var(--blue-light)">
+            <i class="fas fa-hospital" style="color:var(--blue)"></i>
+            <strong style="color:var(--blue)">₹5L/year cover — cashless at 150+ Hyderabad hospitals</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Am I eligible for Ayushman Bharat in Hyderabad?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-id-card"></i> Get card</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="education" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-gold"><i class="fas fa-book-open"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">TS ePass — Scholarship for BC/SC/ST</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">90%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Tuition fee reimbursement and maintenance allowance for BC/SC/ST students studying in Telangana. Covers all recognised colleges — engineering, medical, arts, sciences, and professional courses.</p>
+          <div class="sc-benefit" style="background:var(--gold-light)">
+            <i class="fas fa-rupee-sign" style="color:var(--gold)"></i>
+            <strong style="color:var(--gold)">Full tuition reimbursement + ₹1,000–₹1,500/month maintenance</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--gold)" onclick="openAI('How to apply for TS ePass scholarship?')"><i class="fas fa-external-link-alt"></i> Apply on ePass</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-info-circle"></i> Eligibility</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="finance" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-saffron"><i class="fas fa-briefcase"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">PM Mudra Yojana (PMMY)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-med">Apply open</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">76%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Collateral-free loans up to ₹10 lakh for non-farm micro and small enterprises. Three categories: Shishu (up to ₹50K), Kishor (₹50K–₹5L), Tarun (₹5L–₹10L). Available at all GHMC-area public banks.</p>
+          <div class="sc-benefit" style="background:var(--saffron-light)">
+            <i class="fas fa-hand-holding-usd" style="color:var(--saffron)"></i>
+            <strong style="color:var(--saffron)">Up to ₹10L — no collateral · Low interest rates</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for Mudra loan in Hyderabad?')"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest bank</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="housing" data-level="central">
+          <div class="sc-header">
+            <div class="sc-icon sc-green"><i class="fas fa-city"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">PM Awas Yojana — Urban (PMAY-U)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-central">Central</span>
+                <span class="sc-tag tag-high">High match</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">83%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Housing for All under the urban mission — provides interest subsidy of up to ₹2.67 lakh on home loans for EWS/LIG/MIG categories. GHMC is the implementing agency in Hyderabad.</p>
+          <div class="sc-benefit">
+            <i class="fas fa-percentage"></i>
+            <strong>Up to ₹2.67L interest subsidy on home loan — GHMC verified</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for PMAY urban scheme in Hyderabad through GHMC?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> GHMC office</button>
+          </div>
+        </div>
+
+        <div class="scheme-card" data-category="agriculture" data-level="state">
+          <div class="sc-header">
+            <div class="sc-icon sc-blue"><i class="fas fa-cloud-rain"></i></div>
+            <div class="sc-meta">
+              <div class="sc-name">Rythu Bima (Farmer Life Insurance)</div>
+              <div class="sc-tags">
+                <span class="sc-tag tag-state">Telangana</span>
+                <span class="sc-tag tag-high">Enrolled</span>
+              </div>
+            </div>
+            <div class="sc-match">
+              <div class="sc-match-pct">94%</div>
+              <div class="sc-match-lbl">match</div>
+            </div>
+          </div>
+          <p class="sc-desc">Telangana government pays the full premium for life insurance of ₹5 lakh for all farmer families in the state. Covers death due to any cause — accident, illness, or natural causes — for landowner farmers aged 18–59.</p>
+          <div class="sc-benefit" style="background:var(--blue-light)">
+            <i class="fas fa-shield-alt" style="color:var(--blue)"></i>
+            <strong style="color:var(--blue)">₹5L life cover — 100% premium paid by govt · Zero cost to farmer</strong>
+          </div>
+          <div class="sc-actions">
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('How to enroll for Rythu Bima life insurance scheme Telangana?')"><i class="fas fa-user-check"></i> Enroll now</button>
+            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearest MRO</button>
+          </div>
+        </div>
+
+        <div id="scheme-empty" style="display:none;text-align:center;padding:48px 20px;color:var(--ink-muted)">
+          <i class="fas fa-filter" style="font-size:32px;margin-bottom:12px;display:block;opacity:0.4"></i>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px">No schemes found</div>
+          <div style="font-size:13px">Try a different filter or <span style="color:var(--green);cursor:pointer;font-weight:600" onclick="resetSchemeFilters()">reset filters</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LOCAL ISSUES ── -->
+<div class="screen" id="screen-local">
+  <div class="local-layout">
+    <div class="map-area">
+      <svg class="map-svg-container" viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Map background -->
+        <rect width="700" height="600" fill="#dce8d4"/>
+        <!-- Roads -->
+        <line x1="0" y1="200" x2="700" y2="200" stroke="#fff" stroke-width="12"/>
+        <line x1="0" y1="350" x2="700" y2="350" stroke="#fff" stroke-width="8"/>
+        <line x1="200" y1="0" x2="200" y2="600" stroke="#fff" stroke-width="10"/>
+        <line x1="450" y1="0" x2="450" y2="600" stroke="#fff" stroke-width="7"/>
+        <line x1="0" y1="480" x2="700" y2="480" stroke="#fff" stroke-width="6"/>
+        <!-- Road labels -->
+        <text x="350" y="194" text-anchor="middle" font-size="10" fill="#888" font-family="DM Sans, sans-serif" font-weight="500">Road No. 12 (Main)</text>
+        <text x="100" y="195" text-anchor="middle" font-size="10" fill="#888" font-family="DM Sans, sans-serif">Road No. 8</text>
+        <!-- Blocks -->
+        <rect x="20" y="220" width="160" height="110" rx="6" fill="#c8dac0" opacity="0.6"/>
+        <rect x="220" y="220" width="200" height="110" rx="6" fill="#c8dac0" opacity="0.6"/>
+        <rect x="470" y="220" width="210" height="110" rx="6" fill="#c8dac0" opacity="0.5"/>
+        <rect x="20" y="370" width="160" height="90" rx="6" fill="#c8dac0" opacity="0.6"/>
+        <rect x="220" y="370" width="200" height="90" rx="6" fill="#c8dac0" opacity="0.5"/>
+        <rect x="470" y="370" width="210" height="90" rx="6" fill="#c8dac0" opacity="0.5"/>
+        <!-- Park -->
+        <rect x="20" y="50" width="160" height="130" rx="8" fill="#b8d4b0" opacity="0.7"/>
+        <text x="100" y="118" text-anchor="middle" font-size="11" fill="#5a8a5a" font-family="DM Sans, sans-serif" font-weight="500">🌳 Jubilee Park</text>
+        <!-- Issue pins -->
+        <!-- Red - drainage -->
+        <circle cx="120" cy="200" r="14" fill="#E63946" opacity="0.9"/>
+        <text x="120" y="205" text-anchor="middle" font-size="11" fill="#fff" font-family="DM Sans,sans-serif">💧</text>
+        <!-- Orange - streetlight -->
+        <circle cx="340" cy="350" r="14" fill="#E07B39" opacity="0.9"/>
+        <text x="340" y="355" text-anchor="middle" font-size="11" fill="#fff" font-family="DM Sans,sans-serif">💡</text>
+        <!-- Orange - garbage -->
+        <circle cx="560" cy="200" r="14" fill="#E07B39" opacity="0.9"/>
+        <text x="560" y="205" text-anchor="middle" font-size="11" fill="#fff" font-family="DM Sans,sans-serif">🗑️</text>
+        <!-- Green - resolved -->
+        <circle cx="300" cy="200" r="14" fill="#2E7D55" opacity="0.85"/>
+        <text x="300" y="205" text-anchor="middle" font-size="11" fill="#fff" font-family="DM Sans,sans-serif">✓</text>
+        <!-- Blue - new road -->
+        <circle cx="450" cy="420" r="14" fill="#1B4F8A" opacity="0.9"/>
+        <text x="450" y="425" text-anchor="middle" font-size="11" fill="#fff" font-family="DM Sans,sans-serif">🚧</text>
+        <!-- You are here -->
+        <circle cx="350" cy="270" r="18" fill="none" stroke="#1B5E3B" stroke-width="3" opacity="0.8"/>
+        <circle cx="350" cy="270" r="7" fill="#1B5E3B"/>
+        <text x="350" y="255" text-anchor="middle" font-size="10" fill="#1B5E3B" font-family="DM Sans,sans-serif" font-weight="600">You</text>
+        <!-- Legend -->
+        <rect x="14" y="510" width="240" height="76" rx="8" fill="rgba(255,255,255,0.92)"/>
+        <circle cx="32" cy="530" r="7" fill="#E63946"/><text x="45" y="534" font-size="10" fill="#333" font-family="DM Sans,sans-serif">Urgent issue</text>
+        <circle cx="32" cy="550" r="7" fill="#E07B39"/><text x="45" y="554" font-size="10" fill="#333" font-family="DM Sans,sans-serif">Active issue</text>
+        <circle cx="32" cy="570" r="7" fill="#2E7D55"/><text x="45" y="574" font-size="10" fill="#333" font-family="DM Sans,sans-serif">Resolved</text>
+        <circle cx="130" cy="530" r="7" fill="#1B4F8A"/><text x="143" y="534" font-size="10" fill="#333" font-family="DM Sans,sans-serif">Infrastructure</text>
+        <circle cx="130" cy="550" r="7" fill="none" stroke="#1B5E3B" stroke-width="2.5"/><circle cx="130" cy="550" r="3" fill="#1B5E3B"/>
+        <text x="143" y="554" font-size="10" fill="#333" font-family="DM Sans,sans-serif">Your location</text>
+      </svg>
+      <div class="map-overlay-controls">
+        <button class="map-ctrl-btn active"><i class="fas fa-layer-group"></i> All issues</button>
+        <button class="map-ctrl-btn" onclick="this.classList.toggle('active')"><i class="fas fa-fire"></i> Urgent only</button>
+        <button class="map-ctrl-btn" onclick="this.classList.toggle('active')"><i class="fas fa-crosshairs"></i> My area</button>
+      </div>
+    </div>
+
+    <div class="issues-panel">
+      <div class="issues-header">
+        <h3 id="issues-panel-title">Ward 42 issues</h3>
+        <!-- AI suggestion strip -->
+        <div style="background:linear-gradient(90deg,#1B5E3B,#2E7D55);border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px">
+          <i class="fas fa-robot" style="color:#4CAF78;font-size:13px;flex-shrink:0"></i>
+          <p style="font-size:11px;color:rgba(255,255,255,0.9);line-height:1.4;flex:1"><strong style="color:#fff">AI insight:</strong> Open manhole on Lane 7 has 87 upvotes — auto-escalating to GHMC Emergency Cell. Drainage issues are ↑ 34% vs last week.</p>
+        </div>
+        <div class="filter-tabs">
+          <button class="f-tab active" onclick="selFTab(this);filterIssueCards('all')">All (23)</button>
+          <button class="f-tab" onclick="selFTab(this);filterIssueCards('urgent')">🚨 Urgent (4)</button>
+          <button class="f-tab" onclick="selFTab(this);filterIssueCards('resolved')">✓ Resolved (11)</button>
+          <button class="f-tab" onclick="selFTab(this);filterIssueCards('trending')">🔥 Trending</button>
+        </div>
+      </div>
+
+      <div class="issue-list" id="issues-list-container">
+
+        <!-- Issue 1 -->
+        <div class="issue-card" data-issue-type="active">
+          <div class="issue-header">
+            <span class="issue-cat cat-drain">Drainage</span>
+            <div class="issue-title">Overflowing drain on Road No. 12</div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-soft);margin:4px 0 8px;line-height:1.5">Drain has been overflowing for 2 days causing waterlogging. Risk of mosquito breeding.</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <span style="font-size:10px;background:var(--gold-light);color:var(--gold);padding:2px 8px;border-radius:10px;font-weight:600">⏱ Pending 2 days</span>
+            <span style="font-size:10px;background:var(--blue-light);color:var(--blue);padding:2px 8px;border-radius:10px;font-weight:600"><i class="fas fa-comment" style="font-size:9px"></i> 6 comments</span>
+            <span style="font-size:10px;background:var(--green-light);color:var(--green-mid);padding:2px 8px;border-radius:10px;font-weight:600">🔥 Trending</span>
+          </div>
+          <div class="issue-meta">
+            <span><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 0.3 km away</span>
+            <span><i class="fas fa-clock" style="font-size:10px"></i> 2 days ago</span>
+            <button class="upvote-btn" onclick="upvote(this,42)"><i class="fas fa-arrow-up"></i> 42</button>
+            <button onclick="showToast('🔗 Link copied to clipboard!')" style="background:none;border:1px solid var(--border-mid);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:10px;color:var(--ink-soft)"><i class="fas fa-share-alt"></i></button>
+          </div>
+        </div>
+
+        <!-- Issue 2 — Urgent, auto-escalating -->
+        <div class="issue-card" data-issue-type="urgent" style="border-color:var(--red);border-width:1.5px;background:linear-gradient(to bottom,#fff9f9,#fff)">
+          <div class="issue-header">
+            <span class="issue-cat cat-road" style="background:var(--red-light);color:var(--red)">🚨 Urgent</span>
+            <div class="issue-title">Open manhole near school entrance, Lane 7</div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-soft);margin:4px 0 8px;line-height:1.5">Exposed manhole without cover directly in front of ZPHS school gate — children at risk.</div>
+          <!-- Auto-escalation progress bar -->
+          <div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-size:10px;font-weight:600;color:var(--red)">Auto-escalating to GHMC Emergency Cell</span>
+              <span style="font-size:10px;color:var(--ink-muted)">87 / 50 votes</span>
+            </div>
+            <div style="height:5px;background:var(--red-light);border-radius:3px;overflow:hidden">
+              <div style="height:100%;width:100%;background:var(--red);border-radius:3px;animation:pulse-bar 1.5s ease-in-out infinite"></div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <span style="font-size:10px;background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:10px;font-weight:600">🚨 ESCALATED</span>
+            <span style="font-size:10px;background:var(--blue-light);color:var(--blue);padding:2px 8px;border-radius:10px;font-weight:600"><i class="fas fa-comment" style="font-size:9px"></i> 14 comments</span>
+          </div>
+          <div class="issue-meta">
+            <span><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 0.5 km away</span>
+            <span><i class="fas fa-clock" style="font-size:10px"></i> 6 hours ago</span>
+            <button class="upvote-btn voted"><i class="fas fa-arrow-up"></i> 87</button>
+            <button onclick="showToast('🔗 Link copied to clipboard!')" style="background:none;border:1px solid var(--border-mid);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:10px;color:var(--ink-soft)"><i class="fas fa-share-alt"></i></button>
+          </div>
+        </div>
+
+        <!-- Issue 3 -->
+        <div class="issue-card" data-issue-type="active">
+          <div class="issue-header">
+            <span class="issue-cat cat-light">Streetlight</span>
+            <div class="issue-title">Broken streetlight near Park Lane junction</div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-soft);margin:4px 0 8px;line-height:1.5">3 consecutive streetlights not working — creating a dark stretch causing safety concerns at night.</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <span style="font-size:10px;background:var(--gold-light);color:var(--gold);padding:2px 8px;border-radius:10px;font-weight:600">⏱ Pending 5 days</span>
+            <span style="font-size:10px;background:var(--blue-light);color:var(--blue);padding:2px 8px;border-radius:10px;font-weight:600"><i class="fas fa-comment" style="font-size:9px"></i> 3 comments</span>
+          </div>
+          <!-- Upvote progress toward 50 escalation threshold -->
+          <div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+              <span style="font-size:10px;color:var(--ink-muted)">18 / 50 upvotes to auto-escalate</span>
+            </div>
+            <div style="height:4px;background:var(--surface);border-radius:3px;overflow:hidden">
+              <div style="height:100%;width:36%;background:var(--gold);border-radius:3px;transition:width 0.5s"></div>
+            </div>
+          </div>
+          <div class="issue-meta">
+            <span><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 0.6 km away</span>
+            <span><i class="fas fa-clock" style="font-size:10px"></i> 5 days ago</span>
+            <button class="upvote-btn" onclick="upvote(this,18);updateProgress(this.closest('.issue-card'))"><i class="fas fa-arrow-up"></i> 18</button>
+            <button onclick="showToast('🔗 Link copied to clipboard!')" style="background:none;border:1px solid var(--border-mid);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:10px;color:var(--ink-soft)"><i class="fas fa-share-alt"></i></button>
+          </div>
+        </div>
+
+        <!-- Issue 4 -->
+        <div class="issue-card" data-issue-type="active">
+          <div class="issue-header">
+            <span class="issue-cat cat-garbage">Garbage</span>
+            <div class="issue-title">Garbage not collected for 4+ days, near market</div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-soft);margin:4px 0 8px;line-height:1.5">Waste pile near Banjara Hills market growing daily. Foul smell and stray dogs reported.</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <span style="font-size:10px;background:var(--gold-light);color:var(--gold);padding:2px 8px;border-radius:10px;font-weight:600">⏱ Pending 4 days</span>
+            <span style="font-size:10px;background:var(--blue-light);color:var(--blue);padding:2px 8px;border-radius:10px;font-weight:600"><i class="fas fa-comment" style="font-size:9px"></i> 9 comments</span>
+            <span style="font-size:10px;background:var(--green-light);color:var(--green-mid);padding:2px 8px;border-radius:10px;font-weight:600">🔥 Trending</span>
+          </div>
+          <div style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+              <span style="font-size:10px;color:var(--ink-muted)">31 / 50 upvotes to auto-escalate</span>
+            </div>
+            <div style="height:4px;background:var(--surface);border-radius:3px;overflow:hidden">
+              <div style="height:100%;width:62%;background:var(--saffron);border-radius:3px;transition:width 0.5s"></div>
+            </div>
+          </div>
+          <div class="issue-meta">
+            <span><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 1.1 km away</span>
+            <span><i class="fas fa-clock" style="font-size:10px"></i> 4 days ago</span>
+            <button class="upvote-btn voted" onclick="upvote(this,31)"><i class="fas fa-arrow-up"></i> 31</button>
+            <button onclick="showToast('🔗 Link copied to clipboard!')" style="background:none;border:1px solid var(--border-mid);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:10px;color:var(--ink-soft)"><i class="fas fa-share-alt"></i></button>
+          </div>
+        </div>
+
+        <!-- Issue 5 — Resolved, expanded detail -->
+        <div class="issue-card" data-issue-type="resolved" style="opacity:0.7">
+          <div class="issue-header">
+            <span class="issue-cat" style="background:var(--green-light);color:var(--green-mid)">✓ Resolved</span>
+            <div class="issue-title">Pothole on Jubilee Hills main road</div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-soft);margin:4px 0 8px;line-height:1.5">Repaired by GHMC road crew on Nov 26. Road surface fully restored.</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <span style="font-size:10px;background:var(--green-light);color:var(--green-mid);padding:2px 8px;border-radius:10px;font-weight:600">✓ Resolved in 3 days</span>
+            <span style="font-size:10px;background:var(--blue-light);color:var(--blue);padding:2px 8px;border-radius:10px;font-weight:600"><i class="fas fa-comment" style="font-size:9px"></i> 21 comments</span>
+          </div>
+          <div class="issue-meta">
+            <span><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 1.4 km away</span>
+            <span style="color:var(--green-mid)"><i class="fas fa-check-circle" style="font-size:10px"></i> Nov 26, 2024</span>
+            <button class="upvote-btn" style="cursor:default"><i class="fas fa-arrow-up"></i> 67</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- AI suggestion CTA -->
+      <div style="margin:0 16px 12px;padding:12px 14px;background:var(--surface);border-radius:var(--radius);border:1px dashed var(--border-mid)">
+        <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px"><i class="fas fa-lightbulb" style="color:var(--gold);margin-right:5px"></i>Improvement suggestion</div>
+        <p style="font-size:11px;color:var(--ink-soft);line-height:1.55">Ward 42 has <strong>4 drainage issues</strong> this month — higher than Zone 3 average. Requesting the councillor to schedule a monsoon drain audit may prevent future overflow. <span style="color:var(--green-mid);cursor:pointer;font-weight:500" onclick="showScreen('complaint')">File a formal request →</span></p>
+      </div>
+
+      <button class="add-issue-btn" onclick="showToast('📍 Tap the map to pin your issue location, then describe it')">
+        <i class="fas fa-plus"></i> Report a new issue
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── WARD ── -->
+<div class="screen" id="screen-ward">
+  <div class="ward-layout">
+    <div class="ward-left">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <h2 class="screen-title">Ward 42 · Banjara Hills</h2>
+        <button id="ward-dir-btn" onclick="toggleWardDirectory()" style="display:flex;align-items:center;gap:6px;background:var(--green-light);color:var(--green-mid);border:1px solid rgba(46,125,85,0.2);border-radius:8px;padding:8px 14px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer">
+          <i class="fas fa-th-list"></i> Browse all 300 wards
+        </button>
+      </div>
+      <p class="screen-sub" style="margin-bottom:24px">GHMC Zone 3 · Greater Hyderabad Municipal Corporation</p>
+
+      <div class="rep-card-full">
+        <div class="rcf-top">
+          <div class="rcf-avatar">M</div>
+          <div>
+            <div class="rcf-name">Mohd. Rashid Khan</div>
+            <div class="rcf-role">Ward Councillor, Ward 42</div>
+            <div class="rcf-since">Elected 2020 · Next election: Feb 2026</div>
+          </div>
+        </div>
+        <div class="rcf-contacts">
+          <div class="rcf-contact"><i class="fas fa-phone"></i> 040-2345-6789</div>
+          <div class="rcf-contact"><i class="fas fa-envelope"></i> ward42@ghmc.gov.in</div>
+          <div class="rcf-contact"><i class="fab fa-whatsapp"></i> WhatsApp</div>
+          <div class="rcf-contact"><i class="fas fa-clock"></i> Mon–Fri, 10am–5pm</div>
+        </div>
+      </div>
+
+      <div class="ward-stats">
+        <div class="ward-stat">
+          <div class="ws-val">₹2.4Cr</div>
+          <div class="ws-lbl">Annual budget 2024–25</div>
+        </div>
+        <div class="ward-stat">
+          <div class="ws-val">14</div>
+          <div class="ws-lbl">Open complaints</div>
+        </div>
+        <div class="ward-stat">
+          <div class="ws-val">73%</div>
+          <div class="ws-lbl">Resolution rate</div>
+        </div>
+        <div class="ward-stat">
+          <div class="ws-val">28,400</div>
+          <div class="ws-lbl">Registered voters</div>
+        </div>
+        <div class="ward-stat">
+          <div class="ws-val">8</div>
+          <div class="ws-lbl">Pending works</div>
+        </div>
+        <div class="ward-stat">
+          <div class="ws-val">4.2 days</div>
+          <div class="ws-lbl">Avg resolution time</div>
+        </div>
+      </div>
+
+      <div class="works-table">
+        <div class="wt-header">
+          <h4>Development works</h4>
+          <span style="font-size:11px;color:var(--ink-muted)">Updated Nov 28, 2024</span>
+        </div>
+        <div class="wt-row">
+          <div class="wt-icon" style="background:var(--saffron-light);color:var(--saffron)"><i class="fas fa-road"></i></div>
+          <div class="wt-info">
+            <div class="wt-name">Road resurfacing — Road No. 8 (2.3 km)</div>
+            <div class="wt-detail">Contractor: V.S. Infra · Est. completion: Jan 15, 2025</div>
+          </div>
+          <span class="status-badge sb-ongoing">Ongoing</span>
+        </div>
+        <div class="wt-row">
+          <div class="wt-icon" style="background:var(--blue-light);color:var(--blue)"><i class="fas fa-tint"></i></div>
+          <div class="wt-info">
+            <div class="wt-name">Underground drainage network upgrade</div>
+            <div class="wt-detail">Tender awarded · Work begins Dec 15, 2024</div>
+          </div>
+          <span class="status-badge sb-planned">Planned</span>
+        </div>
+        <div class="wt-row">
+          <div class="wt-icon" style="background:var(--gold-light);color:var(--gold)"><i class="fas fa-lightbulb"></i></div>
+          <div class="wt-info">
+            <div class="wt-name">LED streetlight replacement (180 units)</div>
+            <div class="wt-detail">All 180 units pending · Budget: ₹18L</div>
+          </div>
+          <span class="status-badge sb-planned">Planned</span>
+        </div>
+        <div class="wt-row">
+          <div class="wt-icon" style="background:var(--green-light);color:var(--green-mid)"><i class="fas fa-leaf"></i></div>
+          <div class="wt-info">
+            <div class="wt-name">Jubilee Park renovation</div>
+            <div class="wt-detail">Completed Oct 12, 2024 · ₹22L spent</div>
+          </div>
+          <span class="status-badge sb-done">Done</span>
+        </div>
+        <div class="wt-row">
+          <div class="wt-icon" style="background:var(--green-light);color:var(--green-mid)"><i class="fas fa-school"></i></div>
+          <div class="wt-info">
+            <div class="wt-name">ZPHS boundary wall reconstruction</div>
+            <div class="wt-detail">Completed Sep 2024</div>
+          </div>
+          <span class="status-badge sb-done">Done</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ward-right">
+      <h2 class="screen-title" style="font-size:24px">Budget breakdown</h2>
+      <p class="screen-sub">Financial year 2024–25</p>
+
+      <div class="budget-card">
+        <div class="budget-title">Total allocated budget</div>
+        <div class="budget-amount">₹2,40,00,000</div>
+        <div class="budget-bar"><div class="budget-fill" style="width:61%"></div></div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-bottom:12px">61% utilised (₹1.46 Cr) · ₹94L remaining</div>
+        <div class="budget-items">
+          <div class="bi-row">
+            <div class="bi-dot" style="background:#1B5E3B"></div>
+            <div class="bi-label">Roads & infrastructure</div>
+            <div class="bi-val">₹82L</div>
+          </div>
+          <div class="bi-row">
+            <div class="bi-dot" style="background:#2E7D55"></div>
+            <div class="bi-label">Drainage & sanitation</div>
+            <div class="bi-val">₹56L</div>
+          </div>
+          <div class="bi-row">
+            <div class="bi-dot" style="background:#4CAF78"></div>
+            <div class="bi-label">Parks & green spaces</div>
+            <div class="bi-val">₹28L</div>
+          </div>
+          <div class="bi-row">
+            <div class="bi-dot" style="background:#C8941A"></div>
+            <div class="bi-label">Street lighting</div>
+            <div class="bi-val">₹22L</div>
+          </div>
+          <div class="bi-row">
+            <div class="bi-dot" style="background:#1B4F8A"></div>
+            <div class="bi-label">Education infrastructure</div>
+            <div class="bi-val">₹18L</div>
+          </div>
+          <div class="bi-row">
+            <div class="bi-dot" style="background:#9B9B9B"></div>
+            <div class="bi-label">Administrative & misc.</div>
+            <div class="bi-val">₹34L</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px">
+        <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:14px">Useful contacts</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:8px">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">GHMC Ward Office</div>
+              <div style="font-size:11px;color:var(--ink-muted)">Banjara Hills, Road No. 10</div>
+            </div>
+            <div style="font-size:12px;color:var(--green-mid);font-weight:500">040-2345-6780</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:8px">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">Mandal Revenue Office</div>
+              <div style="font-size:11px;color:var(--ink-muted)">Jubilee Hills, Near PS</div>
+            </div>
+            <div style="font-size:12px;color:var(--green-mid);font-weight:500">040-2356-7890</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:8px">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">GHMC Complaint Helpline</div>
+              <div style="font-size:11px;color:var(--ink-muted)">24/7 · For emergencies</div>
+            </div>
+            <div style="font-size:12px;color:var(--green-mid);font-weight:500">1800-120-4455</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--surface);border-radius:8px">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">Agriculture Extension Officer</div>
+              <div style="font-size:11px;color:var(--ink-muted)">For scheme assistance</div>
+            </div>
+            <div style="font-size:12px;color:var(--green-mid);font-weight:500">040-2367-8910</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ward Directory Section (within ward screen) -->
+<div id="ward-directory" style="display:none;padding:36px 48px;border-top:1px solid var(--border)">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <h2 class="section-title">All 300 GHMC Wards</h2>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border-mid);border-radius:var(--radius);padding:8px 14px">
+        <i class="fas fa-search" style="color:var(--ink-muted);font-size:13px"></i>
+        <input id="ward-search-input" type="text" placeholder="Search ward name or number…" oninput="filterWards(this.value)"
+          style="border:none;outline:none;font-family:var(--sans);font-size:13px;color:var(--ink);background:transparent;width:220px">
+      </div>
+      <select id="ward-zone-filter" onchange="filterWards(document.getElementById('ward-search-input').value)"
+        style="border:1px solid var(--border-mid);border-radius:var(--radius);padding:8px 14px;font-family:var(--sans);font-size:13px;color:var(--ink);background:#fff;outline:none">
+        <option value="">All Zones</option>
+        <option value="Zone 1">Zone 1 · Secunderabad</option>
+        <option value="Zone 2">Zone 2 · Khairatabad</option>
+        <option value="Zone 3">Zone 3 · Serilingampally</option>
+        <option value="Zone 4">Zone 4 · Charminar</option>
+        <option value="Zone 5">Zone 5 · LB Nagar</option>
+      </select>
+    </div>
+  </div>
+  <div id="ward-count-label" style="font-size:12px;color:var(--ink-muted);margin-bottom:16px">Showing all 300 wards</div>
+  <div id="ward-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px"></div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer style="background:#1a1a1a;margin-top:0">
+
+  <!-- Quick Links Cards Row (matching GHMC portal cards) -->
+  <div style="background:#111;border-bottom:1px solid rgba(255,255,255,0.06);padding:36px 48px">
+    <div style="max-width:1200px;margin:0 auto">
+      <p style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px">Quick Access</p>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+
+        <div onclick="showScreen('complaint')" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;text-align:center;padding:20px 10px" onmouseover="this.style.background='rgba(255,255,255,0.09)';this.style.borderColor='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.04)';this.style.borderColor='rgba(255,255,255,0.08)'">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(224,123,57,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px"><i class="fas fa-exclamation-circle" style="color:#E07B39"></i></div>
+          <div style="font-size:12px;font-weight:600;color:#fff">Complaint</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:3px">File an issue</div>
+        </div>
+
+        <div onclick="showScreen('scheme')" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;text-align:center;padding:20px 10px" onmouseover="this.style.background='rgba(255,255,255,0.09)';this.style.borderColor='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.04)';this.style.borderColor='rgba(255,255,255,0.08)'">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(27,79,138,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px"><i class="fas fa-hand-holding-usd" style="color:#6ea8fe"></i></div>
+          <div style="font-size:12px;font-weight:600;color:#fff">Schemes</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:3px">Govt. benefits</div>
+        </div>
+
+        <div onclick="showScreen('local')" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;text-align:center;padding:20px 10px" onmouseover="this.style.background='rgba(255,255,255,0.09)';this.style.borderColor='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.04)';this.style.borderColor='rgba(255,255,255,0.08)'">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(200,148,26,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px"><i class="fas fa-map-marker-alt" style="color:#ffc107"></i></div>
+          <div style="font-size:12px;font-weight:600;color:#fff">Local Issues</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:3px">Ward map</div>
+        </div>
+
+        <div onclick="showScreen('ward')" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;text-align:center;padding:20px 10px" onmouseover="this.style.background='rgba(255,255,255,0.09)';this.style.borderColor='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.04)';this.style.borderColor='rgba(255,255,255,0.08)'">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(27,94,59,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px"><i class="fas fa-city" style="color:#4CAF78"></i></div>
+          <div style="font-size:12px;font-weight:600;color:#fff">Ward Info</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:3px">Your councillor</div>
+        </div>
+
+        <div onclick="window.open('https://greenhyderabad.cgg.gov.in/','_blank')" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;text-align:center;padding:20px 10px" onmouseover="this.style.background='rgba(255,255,255,0.09)';this.style.borderColor='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.04)';this.style.borderColor='rgba(255,255,255,0.08)'">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(76,175,120,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px"><i class="fas fa-leaf" style="color:#66bb6a"></i></div>
+          <div style="font-size:12px;font-weight:600;color:#fff">Green Hyd</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:3px">greenhyderabad.cgg.gov.in</div>
+        </div>
+
+        <div onclick="window.open('https://www.ghmc.gov.in/','_blank')" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;text-align:center;padding:20px 10px" onmouseover="this.style.background='rgba(255,255,255,0.09)';this.style.borderColor='rgba(255,255,255,0.18)'" onmouseout="this.style.background='rgba(255,255,255,0.04)';this.style.borderColor='rgba(255,255,255,0.08)'">
+          <div style="width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px"><i class="fas fa-external-link-alt" style="color:rgba(255,255,255,0.5)"></i></div>
+          <div style="font-size:12px;font-weight:600;color:#fff">GHMC Portal</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:3px">ghmc.gov.in</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer Body — 4 columns matching GHMC layout -->
+  <div style="padding:40px 48px 32px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.1fr;gap:40px">
+
+    <!-- Col 1: Reach Us -->
+    <div>
+      <h4 style="font-size:13px;font-weight:700;color:#fff;letter-spacing:0.06em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid #1B5E3B;margin-bottom:16px;display:inline-block">Reach Us</h4>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li>
+          <a href="#" onclick="showScreen('complaint');return false;" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> File a Complaint
+          </a>
+        </li>
+        <li>
+          <a href="tel:1800-120-4455" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> GHMC Helpline: 1800-120-4455
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="showScreen('ward');return false;" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Contact Your Councillor
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ghmc.gov.in" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> GHMC Official Website
+          </a>
+        </li>
+        <li>
+          <a href="https://meeseva.telangana.gov.in" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Mee Seva Portal
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Col 2: Other Information -->
+    <div>
+      <h4 style="font-size:13px;font-weight:700;color:#fff;letter-spacing:0.06em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid #1B5E3B;margin-bottom:16px;display:inline-block">Other Information</h4>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li>
+          <a href="#" onclick="toggleWardDirectory();showScreen('home');return false;" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Zone and Circle Map
+          </a>
+        </li>
+        <li>
+          <a href="https://greenhyderabad.cgg.gov.in/" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Green Hyderabad
+          </a>
+        </li>
+        <li>
+          <a href="https://dpms.ghmc.gov.in/DPMS/default.aspx" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> DPMS
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ghmc.gov.in/TDR.aspx" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> TDR
+          </a>
+        </li>
+        <li>
+          <a href="https://swachhbharatmission.gov.in" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Swachh Bharat
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Quick Links -->
+    <div>
+      <h4 style="font-size:13px;font-weight:700;color:#fff;letter-spacing:0.06em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid #1B5E3B;margin-bottom:16px;display:inline-block">Quick Links</h4>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li>
+          <a href="#" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Privacy Policy
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="showScreen('ward');return false;" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Key Contacts
+          </a>
+        </li>
+        <li>
+          <a href="#" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Terms &amp; Conditions
+          </a>
+        </li>
+        <li>
+          <a href="#" onclick="showScreen('scheme');return false;" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Government Schemes
+          </a>
+        </li>
+        <li>
+          <a href="https://pmkisan.gov.in" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> PM-KISAN Portal
+          </a>
+        </li>
+        <li>
+          <a href="https://aarogyasri.telangana.gov.in" target="_blank" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+            <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Aarogyasri Portal
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Col 4: Download App -->
+    <div>
+      <h4 style="font-size:13px;font-weight:700;color:#fff;letter-spacing:0.06em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid #1B5E3B;margin-bottom:16px;display:inline-block">Download App</h4>
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.6">Get CivicSense AI on your phone for offline access to ward info and scheme eligibility.</p>
+
+      <!-- Google Play -->
+      <a href="#" onclick="showToast('📱 Android app coming soon!');return false;" style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 14px;text-decoration:none;margin-bottom:10px;transition:all 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <i class="fab fa-google-play" style="font-size:22px;color:#fff"></i>
+        <div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.5);letter-spacing:0.04em;text-transform:uppercase">Android App on</div>
+          <div style="font-size:13px;font-weight:600;color:#fff">Google Play</div>
+        </div>
+      </a>
+
+      <!-- App Store -->
+      <a href="#" onclick="showToast('📱 iOS app coming soon!');return false;" style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 14px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <i class="fab fa-apple" style="font-size:24px;color:#fff"></i>
+        <div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.5);letter-spacing:0.04em;text-transform:uppercase">Available on the</div>
+          <div style="font-size:13px;font-weight:600;color:#fff">App Store</div>
+        </div>
+      </a>
+
+      <!-- Visitor count matching GHMC site -->
+      <div style="margin-top:18px;padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(255,255,255,0.07)">
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">No. of Visitors</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;font-family:var(--serif)" id="footer-visitor-count">88,113</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Divider -->
+  <div style="border-top:1px solid rgba(255,255,255,0.07);margin:0 48px"></div>
+
+  <!-- Copyright bar — matches GHMC footer exactly -->
+  <div style="padding:18px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1200px;margin:0 auto">
+    <div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:2px">Copyright © 2024 · CivicSense AI</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.45)">All Rights Reserved</div>
+    </div>
+
+    <div style="text-align:center">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3)">Designed and developed for</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:4px 10px;display:flex;align-items:center;gap:6px">
+          <i class="fas fa-landmark" style="color:#4CAF78;font-size:12px"></i>
+          <span style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.7)">CivicTech Hackathon · Hyderabad 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:right">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:4px">Content maintained and updated by</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6);font-weight:500">Greater Hyderabad Municipal Corporation</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.35)">Government of Telangana</div>
+    </div>
+  </div>
+
+</footer>
+
+</main>
+
+<!-- AI Chat Panel -->
+<div class="ai-panel">
+  <button class="ai-fab" onclick="toggleAI()" id="ai-fab-btn">
+    <i class="fas fa-robot"></i>
+    <span class="notif">3</span>
+  </button>
+  <div class="ai-window" id="ai-window">
+    <div class="ai-header">
+      <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+      <div class="ai-header-text">
+        <strong>CivicSense AI</strong>
+        <span>Ask about schemes, complaints, ward info…</span>
+      </div>
+      <button class="ai-close" onclick="toggleAI()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-messages" id="ai-messages">
+      <div class="ai-msg bot">
+        <div class="ai-bubble">Namaste Ravi! 🙏 I can help you with government schemes, filing complaints, finding ward contacts, or answering questions about Hyderabad civic services. What do you need today?</div>
+      </div>
+      <div class="ai-msg bot">
+        <div class="ai-bubble">💡 Quick tip: You have 8 matched schemes. Rythu Bharosa disbursement starts Dec 1 — tap Schemes to see your documents checklist.</div>
+      </div>
+    </div>
+    <div class="ai-input-row">
+      <input class="ai-input" id="ai-input-field" placeholder="Type your question…" onkeypress="sendAIMsg(event)">
+      <button class="ai-send" onclick="sendAIMsgBtn()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" style="
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:var(--radius);
+  font-size:13px;font-weight:500;z-index:500;transition:transform 0.3s ease;
+  white-space:nowrap;box-shadow:var(--shadow-md);pointer-events:none;
+"></div>
+
+<script src="src/config.js"></script>
+<script src="src/utils/constants.js"></script>
+<script src="src/utils/helpers.js"></script>
+<script src="src/utils/formatters.js"></script>
+<script src="src/services/storage.js"></script>
+<script src="src/services/validators.js"></script>
+<script src="src/services/api.js"></script>
+<script src="src/data/mock-users.js"></script>
+<script src="src/data/wards.js"></script>
+<script src="src/auth/auth.js"></script>
+<script src="src/auth/login.js"></script>
+<script src="src/auth/profile.js"></script>
+<script src="src/location/location.js"></script>
+<script src="src/location/geolocation.js"></script>
+<script src="src/location/ward-mapper.js"></script>
+<script src="src/complaints/complaints.js"></script>
+<script src="src/complaints/complaint-form.js"></script>
+<script src="src/complaints/complaint-api.js"></script>
+<script src="src/complaints/complaint-ui.js"></script>
+<script src="src/schemes/schemes.js"></script>
+<script src="src/schemes/scheme-filters.js"></script>
+<script src="src/schemes/scheme-renderer.js"></script>
+<script src="src/schemes/scheme-api.js"></script>
+<script src="src/ai/ai-ui.js"></script>
+<script src="src/ai/ai-chat.js"></script>
+<script src="src/ai/ai-api.js"></script>
+<script src="src/ward/ward.js"></script>
+<script src="src/ward/ward-directory.js"></script>
+<script src="src/ward/ward-dashboard.js"></script>
+<script src="src/issues/issues.js"></script>
+<script src="src/issues/issue-map.js"></script>
+<script src="src/issues/upvotes.js"></script>
+<script src="src/ui/navigation.js"></script>
+<script src="src/ui/language.js"></script>
+<script src="src/ui/modals.js"></script>
+<script src="src/ui/toast.js"></script>
+<script src="src/ui/banners.js"></script>
+<script src="src/ui/animations.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
