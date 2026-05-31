@@ -13,6 +13,14 @@ function openAI(msg) {
   w.classList.add('open');
   const notif = document.querySelector('#ai-fab-btn .notif');
   if (notif) notif.style.display = 'none';
+
+  if (!msg) {
+    const heroInput = document.getElementById('hero-search');
+    if (heroInput) {
+      msg = heroInput.value.trim();
+    }
+  }
+
   if (msg) {
     setTimeout(() => addAIMsg('user', msg), 100);
     setTimeout(() => {
