@@ -15,7 +15,18 @@ function openAI(msg) {
   if (notif) notif.style.display = 'none';
   if (msg) {
     setTimeout(() => addAIMsg('user', msg), 100);
-    setTimeout(() => simulateAIReply(msg), 900);
+    setTimeout(() => {
+      const loadingBubble = addAIMsg('bot', '⏳ Thinking...');
+      sendMessageToAPI(
+        msg,
+        (reply) => {
+          loadingBubble.textContent = reply;
+        },
+        (error) => {
+          loadingBubble.textContent = `❌ Error: ${error}`;
+        }
+      );
+    }, 900);
   }
 }
 
@@ -23,7 +34,11 @@ function addAIMsg(type, text) {
   const msgs = document.getElementById('ai-messages');
   const div = document.createElement('div');
   div.className = 'ai-msg ' + type;
-  div.innerHTML = '<div class="ai-bubble">' + text + '</div>';
+  const bubble = document.createElement('div');
+  bubble.className = 'ai-bubble';
+  bubble.textContent = text;
+  div.appendChild(bubble);
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
+  return bubble; // Return bubble element so we can update it later
 }
