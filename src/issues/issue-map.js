@@ -1,0 +1,1 @@
+function focusIssueMap() { showScreen('local'); }
