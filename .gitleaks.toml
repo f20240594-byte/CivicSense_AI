@@ -1,0 +1,13 @@
+title = "CivicSense AI gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore generated and local-only folders."
+paths = [
+  '''^node_modules/''',
+  '''^\.venv/''',
+  '''^data/chroma_db/''',
+  '''^__pycache__/''',
+]
