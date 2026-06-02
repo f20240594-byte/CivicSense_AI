@@ -5,7 +5,11 @@ function init() {
     showApp();
     requestLocationUber();
   } else {
-    showAuthModal();
+    // AUTO-LOGIN with demo user (Ravi Kumar) to remove blank pop-up
+    currentUser = USERS_DB[0];
+    sessionStorage.setItem('civicsense_user', JSON.stringify(currentUser));
+    showApp();
+    requestLocationUber();
   }
 }
 

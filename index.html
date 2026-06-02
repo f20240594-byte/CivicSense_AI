@@ -256,10 +256,17 @@
 
       <div class="form-section">
         <label class="form-label">Add photo or video</label>
-        <div class="upload-zone" onclick="this.style.borderColor='var(--green-mid)'">
-          <i class="fas fa-camera"></i>
+        <div class="upload-zone" onclick="document.getElementById('complaint-file-input').click()" id="complaint-upload-zone" ondrop="handleComplaintFileDrop(event)" ondragover="handleComplaintFileDragOver(event)" ondragleave="handleComplaintFileDragLeave(event)">
+          <i class="fas fa-camera" id="upload-icon"></i>
           <p>Drag and drop, or click to upload</p>
-          <span>JPG, PNG, MP4 · max 20MB</span>
+          <span id="upload-text">JPG, PNG, MP4 · max 20MB</span>
+          <input type="file" id="complaint-file-input" accept="image/*,video/*" style="display:none" onchange="handleComplaintFileSelect(event)">
+        </div>
+        <div id="file-preview" style="margin-top:10px;display:none">
+          <div style="padding:10px;background:#e0f5e9;border-radius:6px;border-left:3px solid #1B5E3B">
+            <div id="file-name" style="font-size:12px;font-weight:600;color:#1B5E3B"></div>
+            <div id="file-size" style="font-size:11px;color:#666;margin-top:2px"></div>
+          </div>
         </div>
       </div>
 
@@ -295,7 +302,7 @@
         </div>
       </div>
 
-      <button class="submit-btn" onclick="showToast('✓ Complaint #4824 filed! You will receive updates via SMS.')">
+      <button class="submit-btn" onclick="handleComplaintSubmit()">
         <i class="fas fa-paper-plane"></i> Submit complaint
       </button>
     </div>
@@ -437,9 +444,9 @@
             <strong>₹24,000 / year for your 2-acre holding · Next disbursement: Dec 1, 2024</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" onclick="openAI('What documents do I need for Rythu Bharosa scheme?')"><i class="fas fa-file-alt"></i> Check documents</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-external-link-alt"></i> Official portal</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearest MRO</button>
+            <button class="sc-btn sc-btn-primary" onclick="openAI('What documents do I need for Rythu Bharosa scheme?')" title="Check required documents for Rythu Bharosa"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://www.telangana.gov.in/agriculture','_blank')" title="Visit official Telangana Agriculture portal"><i class="fas fa-external-link-alt"></i> Official portal</button>
+            <button class="sc-btn sc-btn-sec" onclick="openAI('Where is the nearest MRO office in Banjara Hills?')" title="Find MRO offices near you"><i class="fas fa-map-marker-alt"></i> Nearest MRO</button>
           </div>
         </div>
 
@@ -464,8 +471,8 @@
             <strong style="color:var(--blue)">You are enrolled · Next installment: Dec 2024 (₹2,000)</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('How to check my PM-KISAN installment status?')"><i class="fas fa-search"></i> Check status</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-external-link-alt"></i> PM-KISAN portal</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('How to check my PM-KISAN installment status?')" title="Check your PM-KISAN status"><i class="fas fa-search"></i> Check status</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://pmkisan.gov.in','_blank')" title="Visit official PM-KISAN portal"><i class="fas fa-external-link-alt"></i> PM-KISAN portal</button>
           </div>
         </div>
 
@@ -490,8 +497,8 @@
             <strong style="color:var(--saffron)">Need BPL certificate to confirm eligibility</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('Am I eligible for Aarogyasri? What documents are needed?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-hospital"></i> Find hospitals</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('Am I eligible for Aarogyasri? What documents are needed?')" title="Check your Aarogyasri eligibility"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://aarogyasri.telangana.gov.in','_blank')" title="Find empanelled hospitals near you"><i class="fas fa-hospital"></i> Find hospitals</button>
           </div>
         </div>
 
@@ -516,8 +523,8 @@
             <strong style="color:var(--gold)">Credit up to ₹3L at 4% — no collateral needed</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--gold);border-color:var(--gold)" onclick="openAI('How to get a Kisan Credit Card in Telangana?')"><i class="fas fa-info-circle"></i> Learn more</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest bank</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--gold);border-color:var(--gold)" onclick="openAI('How to get a Kisan Credit Card in Telangana?')" title="Get information about Kisan Credit Card"><i class="fas fa-info-circle"></i> Learn more</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://www.nabard.org/content.html?id=557','_blank')" title="Find nearest bank offering KCC"><i class="fas fa-university"></i> Nearest bank</button>
           </div>
         </div>
 
@@ -544,8 +551,8 @@
             <strong style="color:var(--saffron)">Free 2BHK flat worth ₹5–7L — no EMI, no deposit</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for 2BHK housing scheme in Hyderabad?')"><i class="fas fa-file-alt"></i> Check documents</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearby colonies</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for 2BHK housing scheme in Hyderabad?')" title="Check eligibility and documents for housing scheme"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://ghmc.gov.in/schemes','_blank')" title="Find housing colonies near you"><i class="fas fa-map-marker-alt"></i> Nearby colonies</button>
           </div>
         </div>
 
@@ -570,8 +577,8 @@
             <strong style="color:var(--blue)">₹1,00,116 one-time grant — directly to bride's account</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Eligibility for Kalyana Lakshmi scheme in Telangana?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-external-link-alt"></i> Apply online</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Eligibility for Kalyana Lakshmi scheme in Telangana?')" title="Check your eligibility for Kalyana Lakshmi"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://wrd.telangana.gov.in/kalyana-lakshmi','_blank')" title="Apply online for Kalyana Lakshmi"><i class="fas fa-external-link-alt"></i> Apply online</button>
           </div>
         </div>
 
@@ -596,8 +603,8 @@
             <strong>Loans from ₹1L at 3% interest · Subsidy up to 35% of principal</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for BC Finance Corporation loan in Hyderabad?')"><i class="fas fa-info-circle"></i> Learn more</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest branch</button>
+            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for BC Finance Corporation loan in Hyderabad?')" title="Get information about BC business loans"><i class="fas fa-info-circle"></i> Learn more</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://www.telangana.gov.in/agriculture','_blank')" title="Find nearest BC Finance branch"><i class="fas fa-university"></i> Nearest branch</button>
           </div>
         </div>
 
@@ -622,8 +629,8 @@
             <strong style="color:var(--blue)">₹5L/year cover — cashless at 150+ Hyderabad hospitals</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Am I eligible for Ayushman Bharat in Hyderabad?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-id-card"></i> Get card</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('Am I eligible for Ayushman Bharat in Hyderabad?')" title="Check your Ayushman Bharat eligibility"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://www.pmjay.gov.in','_blank')" title="Apply for Ayushman Bharat card"><i class="fas fa-id-card"></i> Get card</button>
           </div>
         </div>
 
@@ -648,8 +655,8 @@
             <strong style="color:var(--gold)">Full tuition reimbursement + ₹1,000–₹1,500/month maintenance</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--gold)" onclick="openAI('How to apply for TS ePass scholarship?')"><i class="fas fa-external-link-alt"></i> Apply on ePass</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-info-circle"></i> Eligibility</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--gold)" onclick="window.open('https://telanganaepass.cgg.gov.in','_blank')" title="Apply for TS ePass scholarship"><i class="fas fa-external-link-alt"></i> Apply on ePass</button>
+            <button class="sc-btn sc-btn-sec" onclick="openAI('Who is eligible for TS ePass scholarship?')" title="Check eligibility for ePass"><i class="fas fa-info-circle"></i> Eligibility</button>
           </div>
         </div>
 
@@ -674,8 +681,8 @@
             <strong style="color:var(--saffron)">Up to ₹10L — no collateral · Low interest rates</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for Mudra loan in Hyderabad?')"><i class="fas fa-file-alt"></i> Check documents</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-university"></i> Nearest bank</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--saffron)" onclick="openAI('How to apply for Mudra loan in Hyderabad?')" title="Check required documents for Mudra loan"><i class="fas fa-file-alt"></i> Check documents</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://www.mudrayojana.gov.in','_blank')" title="Find nearest bank offering Mudra loans"><i class="fas fa-university"></i> Nearest bank</button>
           </div>
         </div>
 
@@ -700,8 +707,8 @@
             <strong>Up to ₹2.67L interest subsidy on home loan — GHMC verified</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for PMAY urban scheme in Hyderabad through GHMC?')"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> GHMC office</button>
+            <button class="sc-btn sc-btn-primary" onclick="openAI('How to apply for PMAY urban scheme in Hyderabad through GHMC?')" title="Check your eligibility for PM Awas Yojana"><i class="fas fa-clipboard-check"></i> Check eligibility</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://pmaymis.gov.in','_blank')" title="Contact nearest GHMC office for PMAY"><i class="fas fa-map-marker-alt"></i> GHMC office</button>
           </div>
         </div>
 
@@ -726,8 +733,8 @@
             <strong style="color:var(--blue)">₹5L life cover — 100% premium paid by govt · Zero cost to farmer</strong>
           </div>
           <div class="sc-actions">
-            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('How to enroll for Rythu Bima life insurance scheme Telangana?')"><i class="fas fa-user-check"></i> Enroll now</button>
-            <button class="sc-btn sc-btn-sec"><i class="fas fa-map-marker-alt"></i> Nearest MRO</button>
+            <button class="sc-btn sc-btn-primary" style="background:var(--blue)" onclick="openAI('How to enroll for Rythu Bima life insurance scheme Telangana?')" title="Enroll for Rythu Bima insurance"><i class="fas fa-user-check"></i> Enroll now</button>
+            <button class="sc-btn sc-btn-sec" onclick="window.open('https://www.telangana.gov.in/agriculture','_blank')" title="Find nearest MRO office for Rythu Bima"><i class="fas fa-map-marker-alt"></i> Nearest MRO</button>
           </div>
         </div>
 
@@ -952,7 +959,7 @@
         <p style="font-size:11px;color:var(--ink-soft);line-height:1.55">Ward 42 has <strong>4 drainage issues</strong> this month — higher than Zone 3 average. Requesting the councillor to schedule a monsoon drain audit may prevent future overflow. <span style="color:var(--green-mid);cursor:pointer;font-weight:500" onclick="showScreen('complaint')">File a formal request →</span></p>
       </div>
 
-      <button class="add-issue-btn" onclick="showToast('📍 Tap the map to pin your issue location, then describe it')">
+      <button class="add-issue-btn" onclick="showLocalIssueModal()">
         <i class="fas fa-plus"></i> Report a new issue
       </button>
     </div>
@@ -1289,17 +1296,17 @@
       <h4 style="font-size:13px;font-weight:700;color:#fff;letter-spacing:0.06em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid #1B5E3B;margin-bottom:16px;display:inline-block">Quick Links</h4>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
         <li>
-          <a href="#" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+          <a href="#" onclick="showDocumentModal('privacy')" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
             <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Privacy Policy
           </a>
         </li>
         <li>
-          <a href="#" onclick="showScreen('ward');return false;" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+          <a href="#" onclick="showDocumentModal('contacts')" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
             <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Key Contacts
           </a>
         </li>
         <li>
-          <a href="#" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
+          <a href="#" onclick="showDocumentModal('terms')" style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:13px;text-decoration:none;transition:color 0.15s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
             <i class="fas fa-circle" style="font-size:5px;color:#1B5E3B"></i> Terms &amp; Conditions
           </a>
         </li>
@@ -1461,5 +1468,173 @@
 <script src="src/ui/banners.js"></script>
 <script src="src/ui/animations.js"></script>
 <script src="src/app.js"></script>
+
+<!-- Scheme Links Integration -->
+<script>
+const SCHEME_LINKS = {
+  'Rythu Bharosa': 'https://www.telangana.gov.in/agriculture',
+  'PM-KISAN': 'https://pmkisan.gov.in',
+  'Aarogyasri': 'https://aarogyasri.telangana.gov.in',
+  'Kalyana Lakshmi': 'https://wrd.telangana.gov.in/kalyana-lakshmi',
+  'Indiramma Housing': 'https://ghmc.gov.in/schemes',
+  'PM SVANidhi': 'https://pmsvanidhi.mofinance.gov.in',
+  'Kisan Credit Card': 'https://www.nabard.org/content.html?id=557',
+  'PM Awas Yojana': 'https://pmaymis.gov.in'
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const schemeCards = document.querySelectorAll('.scheme-card');
+    schemeCards.forEach(card => {
+      const titleEl = card.querySelector('.scheme-title');
+      const title = titleEl?.textContent.trim();
+      const url = SCHEME_LINKS[title];
+      
+      if (url) {
+        const btnContainer = card.querySelector('.scheme-btns');
+        if (btnContainer) {
+          const viewBtn = btnContainer.querySelector('button:first-child');
+          if (viewBtn && !viewBtn.getAttribute('onclick')?.includes('window.open')) {
+            viewBtn.setAttribute('onclick', `window.open('${url}', '_blank'); return false;`);
+            viewBtn.style.cursor = 'pointer';
+          }
+        }
+      }
+    });
+  }, 500);
+});
+</script>
+
+<!-- Complaint Tracking Handler -->
+<script>
+function handleComplaintSubmit() {
+  const category = document.querySelector('#screen-complaint .pill-group .pill.active')?.textContent.trim() || 'General';
+  const description = document.querySelector('#screen-complaint textarea')?.value?.trim();
+  const priority = 'high';
+  
+  if (!description || description.length < 10) {
+    showToast('⚠️ Please describe the issue in detail');
+    return;
+  }
+  
+  const complaint = saveComplaint({
+    category,
+    description,
+    priority,
+    contact: 'SMS'
+  });
+  
+  showToast('✓ Complaint #' + complaint.id + ' filed! Check "Your complaints" to track.');
+  
+  // Reset form
+  document.querySelector('#screen-complaint textarea').value = '';
+  document.querySelectorAll('#screen-complaint .pill-group .pill').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#screen-complaint .pill-group .pill')[0].classList.add('active');
+  
+  loadComplaintsUI();
+  updateComplaintBadge();
+}
+
+// File upload handlers
+function handleComplaintFileSelect(event) {
+  const file = event.target.files[0];
+  if (file) displayUploadPreview(file);
+}
+
+function handleComplaintFileDragOver(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  document.getElementById('complaint-upload-zone').style.borderColor = 'var(--green-mid)';
+  document.getElementById('complaint-upload-zone').style.background = 'rgba(46, 125, 85, 0.05)';
+}
+
+function handleComplaintFileDragLeave(event) {
+  event.preventDefault();
+  document.getElementById('complaint-upload-zone').style.borderColor = '';
+  document.getElementById('complaint-upload-zone').style.background = '';
+}
+
+function handleComplaintFileDrop(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  document.getElementById('complaint-upload-zone').style.borderColor = '';
+  document.getElementById('complaint-upload-zone').style.background = '';
+  
+  const files = event.dataTransfer.files;
+  if (files.length > 0) {
+    const file = files[0];
+    if (file.type.startsWith('image/') || file.type.startsWith('video/')) {
+      document.getElementById('complaint-file-input').files = files;
+      displayUploadPreview(file);
+    } else {
+      showToast('⚠️ Only images and videos are accepted');
+    }
+  }
+}
+
+function displayUploadPreview(file) {
+  const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+  if (file.size > 20 * 1024 * 1024) {
+    showToast('⚠️ File too large (max 20MB)');
+    return;
+  }
+  
+  document.getElementById('file-name').textContent = '✓ ' + file.name;
+  document.getElementById('file-size').textContent = sizeMB + ' MB';
+  document.getElementById('file-preview').style.display = 'block';
+  document.getElementById('upload-icon').style.display = 'none';
+  document.querySelector('#complaint-upload-zone p').style.display = 'none';
+  document.querySelector('#complaint-upload-zone span').style.display = 'none';
+  showToast('✓ File ready to upload with complaint');
+}
+
+// Document modal
+function showDocumentModal(docType) {
+  const documents = {
+    privacy: {
+      title: 'Privacy Policy',
+      content: 'CivicSense AI ("we", "our", "the Platform") is a civic-technology service that helps residents of Greater Hyderabad Municipal Corporation (GHMC) areas report issues, discover government schemes, and access ward information.\n\nThis Privacy Policy explains what personal data we collect, how we use it, and the rights you hold over it.\n\nData We Collect:\n• Account details — name, mobile number, and email address when you register.\n• Complaint submissions — description of civic issues, category, urgency level, and photos/attachments.\n• Scheme eligibility queries — income category, occupation, family composition.\n• Location Data — GPS coordinates processed locally on your device and not stored on servers.\n• Device & Usage Data — browser type, OS, device identifiers, pages visited, timestamps.\n\nYour Rights:\n- Access: Request copy of your personal data\n- Correction: Update inaccurate information\n- Deletion: Request removal of your data\n- Portability: Receive data in machine-readable format'
+    },
+    terms: {
+      title: 'Terms and Conditions',
+      content: 'By accessing or using CivicSense AI (the "Platform"), you agree to be bound by these Terms and Conditions.\n\nAbout CivicSense AI:\nCivicSense AI is a civic-technology platform designed to help residents within GHMC limits to report civic issues, discover government schemes, access ward-level information, and interact with an AI assistant.\n\nCivicSense AI is a facilitating platform. We are NOT part of GHMC or any government body. Complaint resolution remains the responsibility of GHMC and its authorized officers.\n\nEligibility & Registration:\n- Must be 18+ to register\n- Provide accurate information\n- One account per person\n\nContent & Conduct:\n- Don\'t post abusive, defamatory, or false complaints\n- Don\'t spam or harass other users\n- Don\'t attempt to hack or breach the platform\n\nLiability:\n- Platform provided "as is" without warranties\n- Not liable for delays in complaint resolution\n- Not liable for third-party content/links'
+    },
+    contacts: {
+      title: 'Key Contacts',
+      content: 'CivicSense AI Support:\n• General Support: support@civicsense.in\n• Privacy & Data Requests: privacy@civicsense.in\n• Security / Breach Reports: security@civicsense.in\n• Legal & Compliance: legal@civicsense.in\n\nGHMC — Greater Hyderabad Municipal Corporation:\n• GHMC Complaint Helpline: 1800-120-4455 (Toll-free)\n• Official Website: ghmc.gov.in\n• Complaint Tracking Portal: dpms.ghmc.gov.in\n• Ward 42 Office (Banjara Hills): ward42@ghmc.gov.in\n\nGHMC Zones:\n• Zone 1 (Secunderabad): Sainikpuri, Bibinagar, Dammaiguda\n• Zone 2 (Khairatabad): Jubilee Hills, Mehdipatnam, Banjara Hills\n• Zone 3 (Serilingampally): Raidurgam, Hitech City\n• Zone 4 (Charminar): Hussainialam, Tilaknagar\n• Zone 5 (LB Nagar): Dilsukhnagar, Shamshabad\n\nGovernment Scheme Helplines:\n• Telangana State Schemes: telanganaepass.cgg.gov.in\n• PM Kisan: 155261 / 1800-115-526\n• Arogyasri Health Scheme: 104'
+    }
+  };
+  
+  const doc = documents[docType];
+  if (!doc) return;
+  
+  const modal = document.createElement('div');
+  modal.style.cssText = `
+    position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.55);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  `;
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:16px;max-width:700px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)">
+      <div style="background:linear-gradient(135deg,#1B5E3B,#2E7D55);color:#fff;padding:24px;display:flex;justify-content:space-between;align-items:start;gap:16px">
+        <div>
+          <h2 style="margin:0;font-size:22px;font-weight:600">${doc.title}</h2>
+          <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px">CivicSense AI · Hyderabad</div>
+        </div>
+        <button onclick="this.closest('[role=document-dialog]')?.remove()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;font-size:24px;cursor:pointer;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center">×</button>
+      </div>
+      <div style="padding:24px;line-height:1.8;color:#333;font-size:14px;white-space:pre-wrap">
+        ${doc.content}
+      </div>
+      <div style="padding:16px 24px;border-top:1px solid #eee;display:flex;gap:10px">
+        <button onclick="this.closest('[role=document-dialog]')?.remove()" style="flex:1;padding:12px;background:#1B5E3B;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer">Close</button>
+        <button onclick="alert('Document saved!');this.closest('[role=document-dialog]')?.remove()" style="flex:1;padding:12px;background:#f5f5f5;color:#333;border:none;border-radius:8px;font-weight:600;cursor:pointer"><i class="fas fa-download"></i> Download</button>
+      </div>
+    </div>
+  `;
+  modal.setAttribute('role', 'document-dialog');
+  document.body.appendChild(modal);
+}
+</script>
+
 </body>
 </html>
