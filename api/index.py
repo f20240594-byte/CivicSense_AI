@@ -7,11 +7,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from groq import Groq
 from pydantic import BaseModel
 
-# Import your custom search engine
-from utils.retriever import retrieve_context
-
-CHROMA_DB_PATH = "data/chroma_db"
 GROQ_MODEL = "llama-3.3-70b-versatile"
+SYSTEM_INSTRUCTION = """
+You are CivicSense AI, a concise civic assistant for Hyderabad and Telangana.
+Help users understand government schemes, required documents, complaint routing,
+and nearby civic offices. If you are unsure, say so and suggest checking with the
+nearest Mee Seva centre or MRO office.
+"""
 
 app = FastAPI()
 
@@ -54,28 +56,15 @@ class ChatRequest(BaseModel):
 
 @app.post("/chat")
 def chat_endpoint(req: ChatRequest):
-    # 1. Search the database
-    retrieved_docs = retrieve_context(req.prompt, k=3, persist_directory=CHROMA_DB_PATH)
-    context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
-    
-    # 2. Build instructions
-    system_instruction = f"""
-    You are a helpful assistant answering questions based strictly on the provided document context. 
-    DOCUMENT CONTEXT:
-    {context_text}
-    """
-    
-    # 3. Call Groq
     response = get_groq_client().chat.completions.create(
         model=GROQ_MODEL,
         messages=[
-            {"role": "system", "content": system_instruction},
+            {"role": "system", "content": SYSTEM_INSTRUCTION},
             {"role": "user", "content": req.prompt}
         ],
         stream=False
     )
     
-    # 4. Return the answer
     return {"reply": response.choices[0].message.content}
 
 # Run this via terminal: uvicorn api.index:app --reload

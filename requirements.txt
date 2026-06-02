@@ -1,8 +1,2 @@
-streamlit
+fastapi
 groq
-langchain
-langchain-community
-langchain-groq
-langchain-huggingface 
-chromadb
-pypdf
