@@ -1,4 +1,13 @@
 {
+  "name": "rag-chatbot-fork",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "lint": "eslint src/**/*.js",
+    "typecheck": "mypy app.py api utils complaint_drafter.py",
+    "audit": "npm audit --production",
+    "test": "pytest --cov=. --cov-report=term-missing"
+  },
   "dependencies": {
     "vercel": "^54.6.1"
   }
