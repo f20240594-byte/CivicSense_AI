@@ -41,3 +41,6 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 skip_empty = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=."
