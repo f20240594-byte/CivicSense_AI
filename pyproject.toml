@@ -36,7 +36,8 @@ exclude = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-addopts = "--cov=. --cov-report=term-missing"
+pythonpath = ["."]
+addopts = "--cov=. --cov-report=term-missing --cov-report=xml"
 
 [tool.coverage.run]
 branch = true
@@ -51,6 +52,3 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 skip_empty = true
-
-[tool.pytest.ini_options]
-addopts = "--cov=."
