@@ -4,7 +4,7 @@ Generates formal complaint letters for civic issues using the LLM.
 """
 
 from langchain_community.llms import Ollama
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 LLM_MODEL = "mistral"
 
@@ -31,18 +31,20 @@ def draft_complaint(
     location: str,
     duration: str,
     applicant_name: str,
-    department: str
+    department: str,
 ) -> str:
     """Generate a formal civic complaint letter."""
-    llm    = Ollama(model=LLM_MODEL, temperature=0.3)
-    chain  = COMPLAINT_PROMPT | llm
-    letter = chain.invoke({
-        "issue": issue,
-        "location": location,
-        "duration": duration,
-        "applicant_name": applicant_name,
-        "department": department
-    })
+    llm = Ollama(model=LLM_MODEL, temperature=0.3)
+    chain = COMPLAINT_PROMPT | llm
+    letter = chain.invoke(
+        {
+            "issue": issue,
+            "location": location,
+            "duration": duration,
+            "applicant_name": applicant_name,
+            "department": department,
+        }
+    )
     return letter
 
 
@@ -76,7 +78,7 @@ def suggest_department(issue_text: str) -> str:
 
 if __name__ == "__main__":
     issue = "Broken road with deep potholes causing accidents"
-    dept  = suggest_department(issue)
+    dept = suggest_department(issue)
     print(f"Suggested dept: {dept}\n")
     letter = draft_complaint(
         issue=issue,

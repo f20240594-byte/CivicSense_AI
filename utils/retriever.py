@@ -1,6 +1,8 @@
 import os
-from langchain_huggingface import HuggingFaceEmbeddings
+
 from langchain_community.vectorstores import Chroma
+from langchain_huggingface import HuggingFaceEmbeddings
+
 
 def retrieve_context(query, k=3, persist_directory="../data/chroma_db"):
     """

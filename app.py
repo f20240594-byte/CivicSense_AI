@@ -1,3 +1,5 @@
+from typing import Any, cast
+
 import streamlit as st
 from groq import Groq
 
@@ -8,7 +10,7 @@ from utils.retriever import retrieve_context
 # 1. EASY CUSTOMIZATION CONFIGURATION
 # Edit these values to completely change the app's look and behavior
 # ==========================================
-APP_CONFIG = {
+APP_CONFIG: dict[str, Any] = {
     "page_title": "My RAG Chatbot",
     "page_icon": "📚",
     "main_title": "Document Intelligence 📚",
@@ -24,11 +26,11 @@ APP_CONFIG = {
 # 2. SETUP & INITIALIZATION
 # ==========================================
 st.set_page_config(
-    page_title=APP_CONFIG["page_title"], 
-    page_icon=APP_CONFIG["page_icon"], 
+    page_title=cast(str, APP_CONFIG["page_title"]),
+    page_icon=cast(str, APP_CONFIG["page_icon"]),
     layout="centered"
 )
-st.title(APP_CONFIG["main_title"])
+st.title(cast(str, APP_CONFIG["main_title"]))
 
 # API Key Safety Check (Removed the persistent success message for a cleaner UI)
 if "GROQ_API_KEY" not in st.secrets:
@@ -48,14 +50,17 @@ with st.sidebar:
     st.header("⚙️ Settings")
     
     # Let the user choose the model dynamically
-    selected_model = st.selectbox("Choose AI Model", APP_CONFIG["available_models"])
+    selected_model = st.selectbox(
+        "Choose AI Model",
+        cast(list[str], APP_CONFIG["available_models"]),
+    )
     
     # Let the user control how much context is retrieved
     num_chunks = st.slider(
         "Context Chunks to Retrieve", 
         min_value=1, 
         max_value=10, 
-        value=APP_CONFIG["default_chunks"],
+        value=cast(int, APP_CONFIG["default_chunks"]),
         help="Higher values give the AI more context but might dilute the answer."
     )
     
@@ -73,7 +78,11 @@ with st.sidebar:
 # Display past chat messages with custom avatars
 for message in st.session_state.messages:
     if message["role"] != "system":
-        avatar = APP_CONFIG["user_avatar"] if message["role"] == "user" else APP_CONFIG["bot_avatar"]
+        avatar = (
+            cast(str, APP_CONFIG["user_avatar"])
+            if message["role"] == "user"
+            else cast(str, APP_CONFIG["bot_avatar"])
+        )
         with st.chat_message(message["role"], avatar=avatar):
             st.markdown(message["content"])
 
@@ -83,13 +92,17 @@ for message in st.session_state.messages:
 if prompt := st.chat_input("Ask a question about the document..."):
     
     # Show user message in UI and save to history
-    with st.chat_message("user", avatar=APP_CONFIG["user_avatar"]):
+    with st.chat_message("user", avatar=cast(str, APP_CONFIG["user_avatar"])):
         st.markdown(prompt)
     st.session_state.messages.append({"role": "user", "content": prompt})
 
     # A. Search the database for relevant chunks
     with st.spinner("🔍 Searching document base..."):
-        retrieved_docs = retrieve_context(prompt, k=num_chunks, persist_directory=APP_CONFIG["chroma_dir"])
+        retrieved_docs = retrieve_context(
+            prompt,
+            k=num_chunks,
+            persist_directory=cast(str, APP_CONFIG["chroma_dir"]),
+        )
         context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
     
     # B. Build the secret System Prompt
@@ -102,14 +115,14 @@ if prompt := st.chat_input("Ask a question about the document..."):
     """
     
     # C. Prepare the message list for Groq
-    api_messages = [{"role": "system", "content": system_instruction}]
+    api_messages: list[dict[str, str]] = [{"role": "system", "content": system_instruction}]
     for m in st.session_state.messages:
         # We skip system messages to avoid feeding the model instructions twice
         if m["role"] != "system":
             api_messages.append({"role": m["role"], "content": m["content"]})
 
     # 6. Generate and display the bot's response
-    with st.chat_message("assistant", avatar=APP_CONFIG["bot_avatar"]):
+    with st.chat_message("assistant", avatar=cast(str, APP_CONFIG["bot_avatar"])):
         
         # Show which chunks were used (conditionally, so it doesn't error if empty)
         if retrieved_docs:
@@ -123,7 +136,7 @@ if prompt := st.chat_input("Ask a question about the document..."):
         try:
             stream = client.chat.completions.create(
                 model=selected_model,
-                messages=api_messages,
+                messages=cast(Any, api_messages),
                 stream=True,
             )
             
@@ -131,7 +144,7 @@ if prompt := st.chat_input("Ask a question about the document..."):
             placeholder = st.empty()
             full_response = ""
             
-            for chunk in stream:
+            for chunk in cast(Any, stream):
                 if chunk.choices and chunk.choices[0].delta.content is not None:
                     full_response += chunk.choices[0].delta.content
                     placeholder.markdown(full_response + "▌")
