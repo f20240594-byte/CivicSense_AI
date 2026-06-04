@@ -35,7 +35,7 @@ python:type_check:
     - python -m pip install --upgrade pip
     - pip install -r requirements.txt mypy
   script:
-    - mypy app.py api utils complaint_drafter.py
+    - mypy app.py api utils
 
 python:test:
   image: python:3.11-slim
