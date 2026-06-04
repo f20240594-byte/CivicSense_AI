@@ -6,8 +6,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from groq import Groq
 from pydantic import BaseModel
+from utils.retriever import retrieve_context
 
 GROQ_MODEL = "llama-3.3-70b-versatile"
+CHROMA_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "chroma_db"
 SYSTEM_INSTRUCTION = """
 You are CivicSense AI, a concise civic assistant for Hyderabad and Telangana.
 Help users understand government schemes, required documents, complaint routing,
