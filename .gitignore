@@ -9,3 +9,19 @@ __pycache__/
 .coverage
 htmlcov/
 coverage.xml
+
+# Local tool / editor state
+.agents/
+.codex/
+.specify/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local runtime / cache data
+data/chroma_db/
+*.pdfZone.Identifier
+.env
+.env.local
+.env.*.local
