@@ -25,7 +25,7 @@ This repository contains a RAG chatbot built with Streamlit, Groq, and a local r
 ```bash
 ruff check .
 ruff format .
-mypy app.py api utils complaint_drafter.py
+mypy app.py api utils
 pytest
 ```
 

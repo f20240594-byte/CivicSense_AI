@@ -23,7 +23,7 @@ ignore = ["E501"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["app.py", "api", "utils", "complaint_drafter.py"]
+files = ["app.py", "api", "utils"]
 ignore_missing_imports = true
 warn_unused_configs = true
 no_implicit_optional = true

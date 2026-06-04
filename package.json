@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "eslint src/**/*.js",
     "format": "ruff format --check .",
-    "typecheck": "mypy app.py api utils complaint_drafter.py",
+    "typecheck": "mypy app.py api utils",
     "audit": "npm audit --omit=dev",
     "test": "pytest --no-cov",
     "coverage": "pytest --cov=. --cov-report=term-missing --cov-report=xml"
