@@ -1,21 +1,58 @@
 stages:
-  - validate
+  - lint
+  - format
+  - type_check
   - test
+  - coverage
   - security
   - release
 
 default:
   interruptible: true
 
-python:lint-type-coverage:
+python:lint:
+  image: python:3.11-slim
+  stage: lint
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install ruff
+  script:
+    - ruff check .
+
+python:format:
+  image: python:3.11-slim
+  stage: format
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install ruff
+  script:
+    - ruff format --check .
+
+python:type_check:
+  image: python:3.11-slim
+  stage: type_check
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt mypy
+  script:
+    - mypy app.py api utils complaint_drafter.py
+
+python:test:
   image: python:3.11-slim
   stage: test
   before_script:
     - python -m pip install --upgrade pip
-    - pip install -r requirements.txt ruff mypy pytest pytest-cov
+    - pip install -r requirements.txt pytest pytest-cov
   script:
-    - ruff check .
-    - mypy app.py api utils complaint_drafter.py
+    - pytest --no-cov
+
+python:coverage:
+  image: python:3.11-slim
+  stage: coverage
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt pytest pytest-cov
+  script:
     - pytest --cov=. --cov-report=term --cov-report=xml
   artifacts:
     when: always
@@ -27,13 +64,12 @@ python:lint-type-coverage:
 
 javascript:lint-audit:
   image: node:20
-  stage: validate
+  stage: lint
   before_script:
     - npm ci
-    - npm install --no-save eslint
   script:
-    - npx eslint src/**/*.js
-    - npm audit --production
+    - npm run lint
+    - npm audit --omit=dev
 
 secret-scan:
   image:

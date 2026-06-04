@@ -4,14 +4,14 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "lint": "eslint src/**/*.js",
+    "format": "ruff format --check .",
     "typecheck": "mypy app.py api utils complaint_drafter.py",
-    "audit": "npm audit --production",
-    "test": "pytest --cov=. --cov-report=term-missing"
-  },
-  "dependencies": {
-    "vercel": "^54.6.1"
+    "audit": "npm audit --omit=dev",
+    "test": "pytest --no-cov",
+    "coverage": "pytest --cov=. --cov-report=term-missing --cov-report=xml"
   },
   "devDependencies": {
-    "eslint": "^10.4.1"
+    "eslint": "^10.4.1",
+    "vercel": "^54.7.1"
   }
 }

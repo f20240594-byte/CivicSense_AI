@@ -10,10 +10,39 @@ const browserGlobals = {
   fetch: "readonly",
   localStorage: "readonly",
   navigator: "readonly",
+  alert: "readonly",
+  clearInterval: "readonly",
+  requestAnimationFrame: "readonly",
   sessionStorage: "readonly",
   setInterval: "readonly",
   setTimeout: "readonly",
   window: "readonly",
+};
+
+const projectGlobals = {
+  API_CONFIG: "readonly",
+  TRANSLATIONS: "readonly",
+  USERS_DB: "readonly",
+  WARD_GEO: "readonly",
+  addAIMsg: "readonly",
+  appState: "writable",
+  applySchemeFilters: "readonly",
+  applyWardInfo: "readonly",
+  closeProfileDropdown: "readonly",
+  currentUser: "writable",
+  detectLocation: "readonly",
+  dismissOverlay: "readonly",
+  loginUser: "readonly",
+  openAI: "readonly",
+  otpSent: "writable",
+  renderWardGrid: "readonly",
+  requestLocationUber: "readonly",
+  sendMessageToAPI: "readonly",
+  showAuthModal: "readonly",
+  showLocationBanner: "readonly",
+  showScreen: "readonly",
+  showToast: "readonly",
+  updateWardInfo: "readonly",
 };
 
 module.exports = [
@@ -24,8 +53,11 @@ module.exports = [
     files: ["src/**/*.js"],
     languageOptions: {
       ecmaVersion: 2022,
-      sourceType: "module",
-      globals: browserGlobals,
+      sourceType: "script",
+      globals: {
+        ...browserGlobals,
+        ...projectGlobals,
+      },
     },
     rules: {
       "no-console": ["warn", { allow: ["warn", "error"] }],

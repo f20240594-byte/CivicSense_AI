@@ -22,7 +22,7 @@ Applicant Name: {applicant_name}
 Department / Authority: {department}
 
 Write ONLY the letter. Start with "To," and end with "Yours sincerely,\\n{applicant_name}".
-"""
+""",
 )
 
 
@@ -85,6 +85,6 @@ if __name__ == "__main__":
         location="Madhapur, Hyderabad — Road No. 12",
         duration="3 months",
         applicant_name="Ramesh Kumar",
-        department=dept
+        department=dept,
     )
     print(letter)
