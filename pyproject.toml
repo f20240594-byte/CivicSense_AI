@@ -1,3 +1,13 @@
+[project]
+name = "rag-chatbot-fork"
+version = "0.1.0"
+description = "CivicSense AI RAG chatbot and frontend."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi",
+  "groq",
+]
+
 [tool.ruff]
 target-version = "py311"
 line-length = 100
