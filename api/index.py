@@ -18,10 +18,11 @@ app = FastAPI()
 # Allow your HTML frontend to talk to this API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], 
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 def get_groq_api_key():
     """Load Groq key from env first, then Streamlit secrets."""
@@ -48,34 +49,37 @@ def get_groq_client():
 
     return Groq(api_key=api_key)
 
+
 # Define what data the API expects to receive
 class ChatRequest(BaseModel):
     prompt: str
+
 
 @app.post("/chat")
 def chat_endpoint(req: ChatRequest):
     # 1. Search the database
     retrieved_docs = retrieve_context(req.prompt, k=3, persist_directory=CHROMA_DB_PATH)
     context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
-    
+
     # 2. Build instructions
     system_instruction = f"""
     You are a helpful assistant answering questions based strictly on the provided document context. 
     DOCUMENT CONTEXT:
     {context_text}
     """
-    
+
     # 3. Call Groq
     response = get_groq_client().chat.completions.create(
         model=GROQ_MODEL,
         messages=[
             {"role": "system", "content": system_instruction},
-            {"role": "user", "content": req.prompt}
+            {"role": "user", "content": req.prompt},
         ],
-        stream=False
+        stream=False,
     )
-    
+
     # 4. Return the answer
     return {"reply": response.choices[0].message.content}
+
 
 # Run this via terminal: uvicorn api.index:app --reload
