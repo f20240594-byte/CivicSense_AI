@@ -108,9 +108,9 @@ if prompt := st.chat_input("Ask a question about the document..."):
 
     # B. Build the secret System Prompt
     system_instruction = f"""
-    You are a helpful assistant answering questions based strictly on the provided document context. 
+    You are a helpful assistant answering questions based strictly on the provided document context.
     If the answer is not contained in the context, politely say that you cannot find the answer in the document.
-    
+
     DOCUMENT CONTEXT:
     {context_text}
     """
