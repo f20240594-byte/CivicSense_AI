@@ -1489,7 +1489,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const titleEl = card.querySelector('.scheme-title');
       const title = titleEl?.textContent.trim();
       const url = SCHEME_LINKS[title];
-      
+
       if (url) {
         const btnContainer = card.querySelector('.scheme-btns');
         if (btnContainer) {
@@ -1511,26 +1511,26 @@ function handleComplaintSubmit() {
   const category = document.querySelector('#screen-complaint .pill-group .pill.active')?.textContent.trim() || 'General';
   const description = document.querySelector('#screen-complaint textarea')?.value?.trim();
   const priority = 'high';
-  
+
   if (!description || description.length < 10) {
     showToast('⚠️ Please describe the issue in detail');
     return;
   }
-  
+
   const complaint = saveComplaint({
     category,
     description,
     priority,
     contact: 'SMS'
   });
-  
+
   showToast('✓ Complaint #' + complaint.id + ' filed! Check "Your complaints" to track.');
-  
+
   // Reset form
   document.querySelector('#screen-complaint textarea').value = '';
   document.querySelectorAll('#screen-complaint .pill-group .pill').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('#screen-complaint .pill-group .pill')[0].classList.add('active');
-  
+
   loadComplaintsUI();
   updateComplaintBadge();
 }
@@ -1559,7 +1559,7 @@ function handleComplaintFileDrop(event) {
   event.stopPropagation();
   document.getElementById('complaint-upload-zone').style.borderColor = '';
   document.getElementById('complaint-upload-zone').style.background = '';
-  
+
   const files = event.dataTransfer.files;
   if (files.length > 0) {
     const file = files[0];
@@ -1578,7 +1578,7 @@ function displayUploadPreview(file) {
     showToast('⚠️ File too large (max 20MB)');
     return;
   }
-  
+
   document.getElementById('file-name').textContent = '✓ ' + file.name;
   document.getElementById('file-size').textContent = sizeMB + ' MB';
   document.getElementById('file-preview').style.display = 'block';
@@ -1604,10 +1604,10 @@ function showDocumentModal(docType) {
       content: 'CivicSense AI Support:\n• General Support: support@civicsense.in\n• Privacy & Data Requests: privacy@civicsense.in\n• Security / Breach Reports: security@civicsense.in\n• Legal & Compliance: legal@civicsense.in\n\nGHMC — Greater Hyderabad Municipal Corporation:\n• GHMC Complaint Helpline: 1800-120-4455 (Toll-free)\n• Official Website: ghmc.gov.in\n• Complaint Tracking Portal: dpms.ghmc.gov.in\n• Ward 42 Office (Banjara Hills): ward42@ghmc.gov.in\n\nGHMC Zones:\n• Zone 1 (Secunderabad): Sainikpuri, Bibinagar, Dammaiguda\n• Zone 2 (Khairatabad): Jubilee Hills, Mehdipatnam, Banjara Hills\n• Zone 3 (Serilingampally): Raidurgam, Hitech City\n• Zone 4 (Charminar): Hussainialam, Tilaknagar\n• Zone 5 (LB Nagar): Dilsukhnagar, Shamshabad\n\nGovernment Scheme Helplines:\n• Telangana State Schemes: telanganaepass.cgg.gov.in\n• PM Kisan: 155261 / 1800-115-526\n• Arogyasri Health Scheme: 104'
     }
   };
-  
+
   const doc = documents[docType];
   if (!doc) return;
-  
+
   const modal = document.createElement('div');
   modal.style.cssText = `
     position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.55);

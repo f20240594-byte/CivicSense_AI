@@ -6,10 +6,10 @@ function sendAIMsgBtn() {
   if (!val) return;
   addAIMsg('user', val);
   input.value = '';
-  
+
   // Show loading indicator
   const loadingMsg = addAIMsg('bot', '⏳ Thinking...');
-  
+
   // Call the API
   sendMessageToAPI(
     val,

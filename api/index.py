@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from groq import Groq
 from pydantic import BaseModel
+
 from utils.retriever import retrieve_context
 
 GROQ_MODEL = "llama-3.3-70b-versatile"
@@ -67,7 +68,7 @@ def chat_endpoint(req: ChatRequest):
 
     # 2. Build instructions
     system_instruction = f"""
-    You are a helpful assistant answering questions based strictly on the provided document context. 
+    You are a helpful assistant answering questions based strictly on the provided document context.
     DOCUMENT CONTEXT:
     {context_text}
     """

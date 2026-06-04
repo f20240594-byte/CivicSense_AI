@@ -64,8 +64,8 @@ function renderLoginForm() {
     </div>
     <button id="login-btn" onclick="handleLogin()" style="width:100%;padding:13px;background:#1B5E3B;color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer">Send OTP</button>
     <div style="text-align:center;margin-top:14px;font-size:12px;color:#9B9B9B">
-      Demo numbers: <span style="color:#1B5E3B;cursor:pointer;font-weight:500" onclick="document.getElementById('login-mobile').value='9876543210'">9876543210</span> · 
-      <span style="color:#1B5E3B;cursor:pointer;font-weight:500" onclick="document.getElementById('login-mobile').value='9000011111'">9000011111</span> · 
+      Demo numbers: <span style="color:#1B5E3B;cursor:pointer;font-weight:500" onclick="document.getElementById('login-mobile').value='9876543210'">9876543210</span> ·
+      <span style="color:#1B5E3B;cursor:pointer;font-weight:500" onclick="document.getElementById('login-mobile').value='9000011111'">9000011111</span> ·
       <span style="color:#1B5E3B;cursor:pointer;font-weight:500" onclick="document.getElementById('login-mobile').value='9000022222'">9000022222</span>
     </div>
   `;

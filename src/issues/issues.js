@@ -12,7 +12,7 @@ function filterIssueCards(type) {
   });
 }
 
-let savedIssues = JSON.parse(localStorage.getItem('civicsense_local_issues') || '[]');
+const savedIssues = JSON.parse(localStorage.getItem('civicsense_local_issues') || '[]');
 
 function showLocalIssueModal() {
   const modal = document.createElement('div');
@@ -75,12 +75,12 @@ function submitLocalIssue() {
   const category = document.getElementById('issue-category')?.value;
   const description = document.getElementById('issue-description')?.value;
   const priority = document.querySelector('input[name="issue-priority"]:checked')?.value || 'high';
-  
+
   if (!description || description.length < 10) {
     showToast('⚠️ Please provide a detailed description');
     return;
   }
-  
+
   const newIssue = {
     id: 'ISSUE-' + Date.now(),
     category,
@@ -90,10 +90,10 @@ function submitLocalIssue() {
     upvotes: 1,
     status: 'active'
   };
-  
+
   savedIssues.push(newIssue);
   localStorage.setItem('civicsense_local_issues', JSON.stringify(savedIssues));
-  
+
   document.getElementById('local-issue-modal')?.remove();
   showToast('✓ Issue reported! Help others by upvoting similar issues.');
 }
