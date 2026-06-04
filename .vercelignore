@@ -1,0 +1,17 @@
+# Don't ignore frontend files - they need to be deployed
+# Only ignore Node and Python development dependencies
+
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/
+htmlcov/
+coverage.xml
+*.pyc
+.git/
+.gitignore
+.env.local
+.env.*.local

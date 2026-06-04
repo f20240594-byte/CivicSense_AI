@@ -7,11 +7,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from groq import Groq
 from pydantic import BaseModel
 
-# Import your custom search engine
-from utils.retriever import retrieve_context
-
-CHROMA_DB_PATH = "data/chroma_db"
 GROQ_MODEL = "llama-3.3-70b-versatile"
+SYSTEM_INSTRUCTION = """
+You are CivicSense AI, a concise civic assistant for Hyderabad and Telangana.
+Help users understand government schemes, required documents, complaint routing,
+and nearby civic offices. If you are unsure, say so and suggest checking with the
+nearest Mee Seva centre or MRO office.
+"""
 
 app = FastAPI()
 
