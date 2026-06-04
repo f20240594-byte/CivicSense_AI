@@ -37,15 +37,6 @@ python:type_check:
   script:
     - mypy app.py api utils
 
-python:test:
-  image: python:3.11-slim
-  stage: test
-  before_script:
-    - python -m pip install --upgrade pip
-    - pip install -r requirements.txt pytest pytest-cov
-  script:
-    - pytest --no-cov
-
 python:coverage:
   image: python:3.11-slim
   stage: coverage
