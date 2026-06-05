@@ -4,7 +4,7 @@ from langchain_community.vectorstores import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 
 # Import the loader we just built!
-from loader import load_and_chunk_pdf
+from utils.loader import load_and_chunk_pdf
 
 
 def create_vector_store(chunks, persist_directory="../data/chroma_db"):

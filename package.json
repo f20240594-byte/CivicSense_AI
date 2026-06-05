@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "eslint": "^10.4.1",
+    "knip": "^6.15.0",
     "vercel": "^54.7.1"
   }
 }
