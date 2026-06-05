@@ -30,7 +30,8 @@ repos:
     rev: v2.7.3
     hooks:
       - id: pip-audit
-        args: ["-r", "requirements.txt", "--ignore", "GHSA-f4j7-r4q5-qw2c"]
+        # Ignoring known chromadb advisories pending upstream fixes/patches
+        args: ["-r", "requirements.txt", "--ignore", "GHSA-f4j7-r4q5-qw2c", "--ignore", "CVE-2026-45829"]
 
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.16.0

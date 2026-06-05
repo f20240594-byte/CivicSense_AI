@@ -3,4 +3,4 @@ groq
 langchain-community
 langchain-text-splitters
 pymupdf
-chromadb==1.5.8
+chromadb==1.4.1
