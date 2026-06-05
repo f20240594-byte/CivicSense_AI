@@ -40,4 +40,4 @@ repos:
           - app.py
           - api
           - utils
-          - complaint_drafter.py
+          # Removed complaint_drafter.py (no longer present)
