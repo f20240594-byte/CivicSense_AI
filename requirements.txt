@@ -1,2 +1,5 @@
 fastapi
 groq
+langchain-community
+langchain-text-splitters
+pymupdf

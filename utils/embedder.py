@@ -1,22 +1,21 @@
 import os
+from typing import Any, cast
 
-from langchain_community.vectorstores import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+from utils.groq_embeddings import GroqEmbeddings
 
 # Import the loader we just built!
 from utils.loader import load_and_chunk_pdf
+from utils.local_vector_store import LocalVectorStore
 
 
-def create_vector_store(chunks, persist_directory="../data/chroma_db"):
-    """Converts text chunks into embeddings and saves them to a local Chroma database."""
+def create_vector_store(chunks, persist_directory="../data/vector_db"):
+    """Converts text chunks into embeddings and saves them to a local vector database."""
 
-    print("🧠 Loading the embedding model (this might take a few seconds the first time)...")
-    # This is a fast, highly efficient open-source model perfect for basic RAG
-    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+    print("🧠 Loading the embedding model via Groq (server-side API)...")
+    embeddings = cast(Any, GroqEmbeddings())
 
     print(f"💾 Saving {len(chunks)} chunks to the vector database...")
-    # Create the Chroma vector store and save it to the specified folder
-    vector_store = Chroma.from_documents(
+    vector_store = LocalVectorStore.from_documents(
         documents=chunks, embedding=embeddings, persist_directory=persist_directory
     )
 

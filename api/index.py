@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from utils.retriever import retrieve_context
 
 GROQ_MODEL = "llama-3.3-70b-versatile"
-CHROMA_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "chroma_db"
+VECTOR_DB_PATH = Path(__file__).resolve().parents[1] / "data" / "vector_db"
 SYSTEM_INSTRUCTION = """
 You are CivicSense AI, a concise civic assistant for Hyderabad and Telangana.
 Help users understand government schemes, required documents, complaint routing,
@@ -63,7 +63,7 @@ class ChatRequest(BaseModel):
 @app.post("/chat")
 def chat_endpoint(req: ChatRequest):
     # 1. Search the database
-    retrieved_docs = retrieve_context(req.prompt, k=3, persist_directory=CHROMA_DB_PATH)
+    retrieved_docs = retrieve_context(req.prompt, k=3, persist_directory=VECTOR_DB_PATH)
     context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
 
     # 2. Build instructions
