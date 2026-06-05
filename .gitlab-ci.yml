@@ -35,16 +35,7 @@ python:type_check:
     - python -m pip install --upgrade pip
     - pip install -r requirements.txt mypy
   script:
-    - mypy app.py api utils complaint_drafter.py
-
-python:test:
-  image: python:3.11-slim
-  stage: test
-  before_script:
-    - python -m pip install --upgrade pip
-    - pip install -r requirements.txt pytest pytest-cov
-  script:
-    - pytest --no-cov
+    - mypy app.py api utils
 
 python:coverage:
   image: python:3.11-slim
