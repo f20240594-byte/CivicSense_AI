@@ -4,7 +4,7 @@ from utils.embedder import create_vector_store
 
 
 @patch("utils.embedder.Chroma")
-@patch("utils.embedder.HuggingFaceEmbeddings")
+@patch("utils.embedder.GroqEmbeddings")
 def test_create_vector_store(mock_embeddings, mock_chroma):
     fake_store = MagicMock()
 

@@ -36,8 +36,5 @@ repos:
     rev: v1.16.0
     hooks:
       - id: mypy
-        args:
-          - app.py
-          - api
-          - utils
+        # No explicit files here — rely on pyproject.toml `tool.mypy.files`
           # Removed complaint_drafter.py (no longer present)

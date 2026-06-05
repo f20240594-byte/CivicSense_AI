@@ -4,7 +4,7 @@ from utils.retriever import retrieve_context
 
 
 @patch("utils.retriever.Chroma")
-@patch("utils.retriever.HuggingFaceEmbeddings")
+@patch("utils.retriever.GroqEmbeddings")
 def test_retrieve_context(mock_embeddings, mock_chroma):
     fake_results = ["doc1", "doc2"]
 
